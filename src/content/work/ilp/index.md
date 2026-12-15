@@ -79,7 +79,7 @@ We had real users in week [X].
 
 ### Measure adoption before satisfaction
 
-Inspired by Google's HEART framework, we made adoption the only goal at first. The tool had to replace the spreadsheet, or nothing else mattered. The signal was simple: talent managers using the tool instead of Google Sheets.
+Inspired by Google's HEART framework, we made adoption the only goal at first. The tool had to replace the spreadsheet before anything else was worth measuring. The signal was simple: talent managers using the tool instead of Google Sheets.
 
 When we moved on to crewing, the users were more critical and the stakes were higher. So I widened the goals to retention, happiness and task success too. **What we gave up:** polish and satisfaction scores in the first module, on purpose.
 
