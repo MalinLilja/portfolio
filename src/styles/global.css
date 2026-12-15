@@ -68,7 +68,7 @@
     }
 
     & h2 {
-      @apply mt-16 text-32;
+      @apply mt-16 text-26;
     }
 
     & h3 {
@@ -111,24 +111,37 @@
       @apply border-l-3 border-case-accent pl-6 text-22 leading-[1.45];
     }
 
-    /* Figures may be wider than the text column */
-    & > :is(.figure, .image-pair) {
+    /* Figures are as wide as the text column */
+    & > :is(.figure, .image-pair, .carousel) {
       margin-block: --spacing(12);
+    }
 
-      @variant lg {
-        position: relative;
-        left: 50%;
-        width: min(var(--container-figure), calc(100vw - 2 * var(--gutter)));
-        translate: -50% 0;
+    /* Carousel (after a <!-- carousel: Label --> line): scroll sideways, buttons added by CarouselControls */
+    & .carousel-track {
+      @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 md:gap-6;
+      scrollbar-width: thin;
+
+      &:focus-visible {
+        @apply rounded-media outline-2 outline-offset-4 outline-case-accent;
+      }
+
+      & .figure {
+        /* self-start: a stretched slide would let the zoom button (h-full) cover the caption */
+        @apply m-0 w-[85%] flex-none self-start snap-center;
+      }
+
+      & .figure img {
+        @apply aspect-3/2 max-h-none w-full object-contain;
       }
     }
 
     & .image-pair {
-      @apply grid gap-6 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))];
+      /* items-start: a stretched cell would let the zoom button (h-full) cover the caption */
+      @apply grid items-start gap-6 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))];
 
-      /* Three or more pictures (a gallery, like concept prototypes): smaller, three per row */
+      /* Three or more pictures (a gallery): two per row */
       &:has(> :nth-child(3)) {
-        @apply md:grid-cols-2 lg:grid-cols-3;
+        @apply md:grid-cols-2;
       }
 
       & .figure {

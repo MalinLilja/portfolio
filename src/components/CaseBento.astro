@@ -17,6 +17,7 @@ import { hideGaps } from '../lib/brackets';
 interface Props {
   hero: ImageMetadata;
   heroAlt: string;
+  heroVideo?: { src: string; poster: string; label: string };
   roles: string[];
   purpose?: string;
   tldr: {
@@ -32,7 +33,7 @@ interface Props {
   };
 }
 
-const { hero, heroAlt, roles, tldr } = Astro.props;
+const { hero, heroAlt, heroVideo, roles, tldr } = Astro.props;
 const brief = hideGaps(tldr.brief) || hideGaps(Astro.props.purpose);
 const timeline = hideGaps(tldr.timeline);
 const problem = hideGaps(tldr.problem);
@@ -72,16 +73,31 @@ const text = 'text-16 leading-body text-text-muted';
   }
 
   <div class="overflow-hidden rounded-media border border-border bg-surface md:col-span-2 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-    <Image
-      src={hero}
-      alt={heroAlt}
-      widths={widths}
-      sizes="(min-width: 1248px) 600px, (min-width: 720px) calc(100vw - 2 * var(--gutter)), 100vw"
-      loading="eager"
-      fetchpriority="high"
-      class="h-full! w-full! max-w-none! max-h-none cursor-zoom-in object-cover object-left-top"
-      data-zoomable
-    />
+    {
+      heroVideo ? (
+        <video
+          src={heroVideo.src}
+          poster={heroVideo.poster}
+          controls
+          muted
+          playsinline
+          preload="metadata"
+          aria-label={heroVideo.label}
+          class="block h-full w-full object-contain"
+        />
+      ) : (
+        <Image
+          src={hero}
+          alt={heroAlt}
+          widths={widths}
+          sizes="(min-width: 1248px) 600px, (min-width: 720px) calc(100vw - 2 * var(--gutter)), 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="h-full! w-full! max-w-none! max-h-none cursor-zoom-in object-cover object-left-top"
+          data-zoomable
+        />
+      )
+    }
   </div>
 
   <BentoTile label="Problem" class="md:col-span-2">

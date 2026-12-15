@@ -5,6 +5,7 @@ import CaseBento from '../../components/CaseBento.astro';
 import ProcessStepper from '../../components/ProcessStepper.astro';
 import LinkButton from '../../components/LinkButton.astro';
 import ImageZoom from '../../components/ImageZoom.astro';
+import CarouselControls from '../../components/CarouselControls.astro';
 import LiquidHero from '../../components/LiquidHero.astro';
 import { hideGaps } from '../../lib/brackets';
 
@@ -54,7 +55,7 @@ const insight = hideGaps(data.tldr.insight);
 
     {/* Pulled up over the bottom of the liquid header; the bento's tiles are frosted glass */}
     <div class="relative z-30 container-page -mt-[clamp(140px,22vh,240px)] grid gap-8">
-      <CaseBento hero={data.hero} heroAlt={data.heroAlt} roles={data.roles ?? []} purpose={data.purpose} tldr={data.tldr} />
+      <CaseBento hero={data.hero} heroAlt={data.heroAlt} heroVideo={data.heroVideo} roles={data.roles ?? []} purpose={data.purpose} tldr={data.tldr} />
       {data.process && <ProcessStepper steps={data.process} />}
       {
         links.length > 0 && (
@@ -96,4 +97,5 @@ const insight = hideGaps(data.tldr.insight);
   </article>
 
   <ImageZoom />
+  <CarouselControls />
 </Base>

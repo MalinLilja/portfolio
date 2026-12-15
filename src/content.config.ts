@@ -38,6 +38,11 @@ const work = defineCollection({
       // Small round company logo next to the client name on the home page card (square works best)
       logo: image().optional(),
       heroAlt: z.string(),
+      // Optional video in place of the hero picture in the case page's summary bento (files in
+      // public/). The hero picture is still used for link previews (og:image).
+      heroVideo: z
+        .object({ src: z.string(), poster: z.string(), label: z.string() })
+        .optional(),
       tldr: z.object({
         company: z.string(),
         role: z.string(),

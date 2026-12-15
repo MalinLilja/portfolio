@@ -8,6 +8,7 @@
 // title is the caption). Two or more images side by side become an image pair.
 //   ![Alt text](./image.jpg "Caption")
 //   ![Before](./a.jpg "Before") ![After](./b.jpg "After")
+// After a <!-- carousel: Label --> line, the pictures become a carousel instead.
 
 import { gapRanges, tidy } from './gaps.mjs';
 
@@ -126,6 +127,26 @@ export const hideBrackets = {
     if (!isTopLevel(node, ctx)) return;
     const content = node.children.filter((c) => !isWhitespaceText(c));
     if (content.length && content.every((c) => c.type === 'image')) {
+      // <!-- carousel: Label --> on the line before turns the pictures into a carousel
+      const prev = ctx.parent(node).children[ctx.indexOf(node) - 1];
+      const marker = prev?.type === 'html' && /<!--\s*carousel:\s*(.+?)\s*-->/.exec(prev.value);
+      if (marker && content.length > 1) {
+        ctx.replaceNode(node, {
+          type: 'paragraph',
+          data: {
+            hName: 'div',
+            hProperties: { className: ['carousel'], role: 'region', ariaRoledescription: 'carousel', ariaLabel: marker[1] },
+          },
+          children: [
+            {
+              type: 'paragraph',
+              data: { hName: 'div', hProperties: { className: ['carousel-track'], tabIndex: 0, ariaLabel: `${marker[1]}, scroll sideways` } },
+              children: content.map(toFigure),
+            },
+          ],
+        });
+        return;
+      }
       const figure =
         content.length === 1
           ? toFigure(content[0])
