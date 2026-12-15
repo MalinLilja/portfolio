@@ -121,7 +121,7 @@
       transform: translate(3%, -2%) scale(1.15) rotate(2deg);
     }
   }
-  --animate-marquee: marquee 50s linear infinite;
+  --animate-marquee: marquee 80s linear infinite;
   @keyframes marquee {
     to {
       transform: translateX(-50%);

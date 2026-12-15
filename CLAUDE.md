@@ -12,7 +12,7 @@ Commands: npm run dev | npm run build | npm run preview | npm run check:copy
 ## Where things live
 - src/content/work/<slug>/index.md – one case study per folder, images next to it. Front matter holds the card, TL;DR, accent colour and process steps.
 - src/content/site/home.md, src/content/site/cv.md – home page and CV copy.
-- src/components/ – Header, Footer, LiquidHero (WebGL hero, from explorations/liquid-landing.html), HeroPhoto, HeroStarWipe, ConnectTheDots, CaseCard, CaseCards (the work grid), CaseDeck (unused), WorkBento (unused), Practice, CaseBento, BentoTile, RoleBadges, ExperienceStrip, Quote, ProcessStepper, LinkButton, StarDivider, ImageZoom, CarouselControls (buttons for Markdown carousels).
+- src/components/ – Header, Footer, LiquidHero (WebGL hero, from explorations/liquid-landing.html), HeroPhoto, HeroStarWipe, ConnectTheDots, CaseCard, CaseCards (the work grid), CaseDeck (unused), WorkBento (unused), Practice, CaseBento (the summary, one glass box), BentoTile (unused), RoleBadges, ExperienceStrip, Quote, ProcessStepper, LinkButton, StarDivider, ImageZoom, CarouselControls (buttons for Markdown carousels).
 - src/lib/brackets.ts and src/lib/markdown-plugins.mjs – hide [bracketed] gaps; turn image-only paragraphs into figures (title → caption, two images → side-by-side pair; a `<!-- carousel: Label -->` line before an image row makes it a carousel).
 - scripts/check-copy.mjs – forbidden-terms check. Runs after every build and on demand.
 
