@@ -38,7 +38,7 @@ tldr:
   # problem, whatIDid and result: drafts by Claude from the slides, rewrite freely
   # DRAFTS by Claude from the case text (brief, insight, designIntent): rewrite freely
   # From Malin's restructured draft ("ILP VFX case, restructured draft", December 2026)
-  brief: "I led design for a new planning platform at ILP, one of Scandinavia's largest VFX studios. Instead of rebuilding the legacy system in one go, I chose to start where adoption would come fastest, then grew from there."
+  brief: "I led design for a new planning platform at ILP, one of Scandinavia's largest VFX studios. Instead of rebuilding the legacy system in one go, I guided the team to start where adoption would come fastest and where we could start to collect feedback. I initially joined the project as a consultant and was later employed."
   # DRAFT by Claude from "The problem" section below: rewrite freely
   problem: "The studio's legacy system had become the answer to everything, from time off and who was on each show to finances. As the studio grew, each role kept its own picture of the plan, no one could trace what had changed or which scenarios were possible, and it all relied on a few people knowing how to handle it."
   # DRAFT lesson from the restructured draft, marked [check] there: rewrite in your own words
@@ -46,7 +46,7 @@ tldr:
   # Malin's design intent, tightened by Claude: rewrite freely
   designIntent: "Break the big system into modules we could ship and validate with users one at a time: people and skills, bid import, then drafting and assigning key artists, building towards the studio's full planning. A living service blueprint and a shadcn-based design system kept the team aligned and let us focus on flows rather than component details."
   whatIDid: Collected the user research in a living service blueprint, designed the modules with the product manager and developers, and built a design system based on shadcn.
-  result: "The skill-mapping spreadsheet is retired, with talent managers mapping skills in the tool [add: how many talent managers, or % of artists mapped]. Crewing is live as a pilot with the crewing team and production management, covering [add: number of shows or artists planned in it]. Bids can be imported and compared with the crew plan, where before this meant manual cross-checking across spreadsheets."
+  result: "The skill-mapping spreadsheet is retired and double entry is reduced: talent managers now map skills in the tool for 3 studios, around 200 artists. Crewing is live as a pilot with the 4-person crewing team and production management. Bids can be imported and compared with the crew plan, where before this meant manual cross-checking across spreadsheets."
 links: []
 ---
 
@@ -54,7 +54,7 @@ links: []
      three decisions. Lines marked [check] in that draft are kept as DRAFTS: rewrite freely.
      Gaps in [brackets] are hidden until Malin fills them in. -->
 
-## The hard part
+## The VFX business problem
 
 A VFX studio wins work through bids, then staffs each show for months. Profit comes down to two things: staying within the bid hours and keeping everyone booked.
 
@@ -64,38 +64,36 @@ We were a new team with a new product and no backlog. Everything was connected, 
 
 ![Two service blueprints: an early one with the planning process in swimlanes, and a fuller one with phases from day-to-day operations through bidding, assignments and the production plan.](./service-blueprint.webp "The living service blueprint, with the yellow areas identifying what to build.")
 
-## Three decisions that shaped it
+## The calls I made
 
-### Start with skill mapping, not the big problem
+### Everything was connected. So I started with something we could change
 
 <!-- DRAFT: check whether a bigger first release, like crewing or finance, was actually on the table. -->
-The most visible pain was in crewing and finances, and that's where management wanted results. I argued for skill mapping instead. It removed double entry, people could use it right away, and it would give us feedback fast. It also mattered because the rest of the planning depended on it.
+The most visible pain was in crewing and finances, and that's where management wanted results. To get the whole picture, we needed **everything** in place first, as the finances heavily depended on having access to the most recent information. I argued for skill mapping instead, as the first step for the platform. It removed double entry, people could use it right away, and it would give us feedback fast. It also mattered because the rest of the planning depended on it.
 
-I pitched it to our product manager, and we cut it down to an MVP together. **What we gave up:** an early win for management. **What we got:** a foundation the rest could build on.
-
-We had real users in week [X].
+I pitched it to our product manager, and we cut it down to an MVP together. **What we gave up:** an early win for management. **What we got:** a foundation the rest could build on, plus real users a few months after the team was finalized.
 
 ![A focused part of the service blueprint in four lanes: bidding, planning, crewing and people. Updating the bid leads to planning the project needs, drafting a core team, drafting a crew and suggesting a crew. Skill mapping, in the people lane, feeds drafting a crew. Skill mapping, drafting a crew and suggesting a crew are highlighted as what to build first.](./blueprint-focus.svg "From the blueprint: what to build first") ![Presentation slides about the MVP's skill mapping, showing a table of artists with seniority, disciplines and skills.](./skill-mapping.webp "Skill mapping: assigning seniority, discipline and skills")
 
-### Measure adoption before satisfaction
+### Adoption first, polish later
 
-Inspired by Google's HEART framework, we made adoption the only goal at first. The tool had to replace the spreadsheet before anything else was worth measuring. The signal was simple: talent managers using the tool instead of Google Sheets.
+Inspired by Google's HEART framework, we made adoption the only goal at first. The signal was simple: talent managers using the tool instead of Google Sheets.
 
 When we moved on to crewing, the users were more critical and the stakes were higher. So I widened the goals to retention, happiness and task success too. **What we gave up:** polish and satisfaction scores in the first module, on purpose.
 
 ![The HEART goals as a table, for skill mapping and crewing. Adoption, the first goal, is highlighted: talent managers use the tool instead of Google Sheets; for crewing, they choose the tool over Miro for planning key skills. Retention for skill mapping: use spreads among them, and the quarterly assessment moves over to the tool; for crewing, they keep using it after the pilot. Crewing also has happiness: the tone in our regular feedback sessions; and task success: fewer clicks and manual inputs, and less time to prepare the plan. Engagement has no goal.](./heart-goals.svg "The HEART goals, with adoption first")
 
-### Design for 20 artists at a time
+### Continuous improvements
 
-Usability tests showed that crewing managers look at about 20 artists at once. Our components were too roomy for that. I added a compact mode for daily work and a roomier one for presenting in meetings, both built into our shadcn-based design system along with light and dark mode.
+Usability tests showed that crewing managers look at about 20 artists at once. Our components were too roomy for that. I suggested a compact mode for daily work and a roomier one for presenting in meetings, both built into our shadcn-based design system along with light and dark mode.
 
-**What we gave up:** one simple layout, in exchange for two density modes to maintain. It was worth it because the tool is used all day and sometimes displayed during presentations.
+**What we gave up:** one simple layout, in exchange for two density modes to maintain. It was worth it because the tool is used all day and our token-based design system made it maintainable.
 
 ![A show's crew on a timeline with a side panel for one Production Manager slot: its timespans, comments, the assigned person and matching artists. Names are masked.](./crew-detail.webp "Shipped: a show's crew, with one slot open for assignment")
 
 ## What happened
 
-The spreadsheet is gone, crewing is in pilot, and users save their own filters and views, plan key skills and compare imported bids with the crew plan. We worked in two-week cycles. I used [Umami](https://umami.is/) to see what people did and usability tests to understand why, then turned both into the next sprint's priorities.
+The spreadsheet is gone, crewing is in pilot, and users save their own filters and views, plan key skills and compare imported bids with the crew plan. We worked in two-week cycles. I used [Umami](https://umami.is/) to see what people did and usability tests to understand why, then turned both into the next sprint's priorities, keeping close contact with our primary users and stakeholders.
 
 *I can't show more of the live product because its screens hold real financial, personal and planning data.*
 
@@ -110,4 +108,4 @@ Alongside it, I designed concept prototypes for the modules further ahead, like 
 - recorded design walkthroughs so developers could give feedback when it suited them
 - built the shadcn-based design system, including light and dark mode
 
-> Start small where the value is biggest, and let the users show the way.
+> Start small where the value is biggest, and let the adoption show the way.
