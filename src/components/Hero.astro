@@ -1,0 +1,103 @@
+---
+// Figma: "Landing page / Light" → Introduction, over "Background plane / Grainy lavender".
+// The swirl is the WebGL grain from the previous portfolio (src/lib/swirl.ts), faded into the
+// canvas on the left and at the top and bottom, like the Figma plane. "sketch" draws itself
+// in when the page loads; "refinement" is Malin's lettering (Dark Reborn), outlined from Figma.
+import { Image } from 'astro:assets';
+import portraitBg from '../assets/site/portrait-bg.png';
+import cutout from '../assets/site/malin-cutout.png';
+import refinement from '../assets/site/refinement.svg?raw';
+---
+
+<section class="relative isolate" aria-labelledby="hero-title">
+  {/* Grainy swirl, full width behind the hero */}
+  <div class="grain-swirl absolute top-[-72px] bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 bg-[radial-gradient(60%_90%_at_85%_45%,var(--color-swirl-mid),transparent_70%)] opacity-70"></div>
+    <canvas class="absolute inset-0 size-full opacity-[0.84]"></canvas>
+    <div
+      class="absolute inset-0 bg-[linear-gradient(90deg,var(--color-canvas)_0%,color-mix(in_srgb,var(--color-canvas)_96%,transparent)_28%,color-mix(in_srgb,var(--color-canvas)_87%,transparent)_47%,color-mix(in_srgb,var(--color-canvas)_52%,transparent)_66%,color-mix(in_srgb,var(--color-canvas)_14%,transparent)_84%,color-mix(in_srgb,var(--color-canvas)_4%,transparent)_100%)] max-md:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-canvas)_90%,transparent),color-mix(in_srgb,var(--color-canvas)_55%,transparent))]"
+    >
+    </div>
+    <div
+      class="absolute inset-0 bg-[linear-gradient(180deg,var(--color-canvas)_0%,color-mix(in_srgb,var(--color-canvas)_14%,transparent)_15%,transparent_30%,transparent_65%,color-mix(in_srgb,var(--color-canvas)_25%,transparent)_83%,var(--color-canvas)_100%)]"
+    >
+    </div>
+  </div>
+
+  <div class="container-home">
+    <div class="flex items-center gap-4 py-14 max-sm:flex-col-reverse max-sm:items-start max-sm:gap-8 max-sm:py-10">
+      <div class="flex min-w-0 flex-1 flex-col gap-4">
+        <p class="label text-accent">Hey web-traveler! I’m Malin</p>
+        <h1 id="hero-title" class="font-display text-48 text-text">
+          From <span class="sketch-word font-sketch tracking-[-0.03em]">sketch</span> to <span
+            class="refinement inline-block h-[1em] align-[-0.16em] [&>svg]:h-full [&>svg]:w-auto"
+            set:html={refinement}
+          /><span class="sr-only">refinement</span>
+        </h1>
+        <p class="max-w-[632px] text-14 text-muted">
+          I'm a product designer with 7+ years of experience who turns complicated messy workflows into clear, crafted
+          products. Most recently I led design at one of Scandinavia's largest VFX studios.
+        </p>
+      </div>
+
+      <figure class="flex w-[156px] shrink-0 flex-col items-center gap-2">
+        <div class="relative h-[129px] w-[140px] overflow-hidden rounded-md">
+          <Image class="absolute inset-0 size-full object-cover object-bottom" src={portraitBg} alt="" width={280} loading="eager" />
+          <div class="absolute inset-0 bg-[linear-gradient(90deg,#dfdbfc4d,#c0b4f600_54%,#d4c9ff29)]"></div>
+          <Image
+            class="absolute top-0 left-[-16px] h-[182px] w-[202px] max-w-none object-cover"
+            src={cutout}
+            alt="Malin Lilja, smiling, with sunglasses pushed up on her head."
+            width={404}
+            loading="eager"
+          />
+        </div>
+        <figcaption class="label text-muted">FIG. 01 / ME</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* "sketch" draws itself in from left to right: a soft-edged mask sweeps across it, with a
+     slight wobble like a pencil finding its line. Without JS or with reduced motion it's
+     simply there. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .sketch-word {
+      display: inline-block;
+      -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+      mask-image: linear-gradient(90deg, #000 45%, transparent 55%);
+      -webkit-mask-size: 260% 100%;
+      mask-size: 260% 100%;
+      -webkit-mask-position: 100% 0;
+      mask-position: 100% 0;
+      animation:
+        sketch-draw 1300ms cubic-bezier(0.45, 0.05, 0.35, 1) 350ms forwards,
+        sketch-wobble 1300ms ease-in-out 350ms;
+    }
+  }
+
+  @keyframes sketch-draw {
+    to {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
+  }
+
+  @keyframes sketch-wobble {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    30% {
+      rotate: -0.8deg;
+    }
+    65% {
+      rotate: 0.6deg;
+    }
+  }
+</style>
+
+<script>
+  import '../lib/swirl';
+</script>

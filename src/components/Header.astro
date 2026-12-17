@@ -1,80 +1,70 @@
 ---
+// Figma: "Landing page / Light" → Header. Wordmark on the left, then Work, About, Resume,
+// Contact and the sun/moon theme toggle. About and Resume open as overlays.
 import { getEntry } from 'astro:content';
+import ThemeToggle from './ThemeToggle.astro';
 
 const profile = (await getEntry('site', 'profile'))!.data;
-const path = Astro.url.pathname;
 const links = [
-  { href: '/#work', label: 'Work', current: path.startsWith('/work') },
-  { href: '/resume', label: 'Resume', current: path.startsWith('/resume') },
+  { href: '/#work', label: 'Work' },
+  { href: '/about', label: 'About', overlay: true },
+  { href: '/resume', label: 'Resume', overlay: true },
 ];
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-border bg-bg/88 backdrop-blur-md print:hidden"
->
-  <div
-    class="container-page relative flex min-h-(--header-height) flex-wrap items-center justify-between gap-6 md:flex-nowrap"
-  >
-    <a class="flex flex-col leading-[1.2] no-underline" href="/" aria-label={`${profile.name}, home`}>
-      <span class="font-display text-17 font-name tracking-[0.01em] uppercase">{profile.name}</span>
-      <span class="font-display text-14 font-light text-text-muted">{profile.title}</span>
+<header class="relative z-10 container-home print:hidden">
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-[22px]">
+    <a class="flex flex-1 items-center gap-2 no-underline" href="/" aria-label={`${profile.name}, home`}>
+      <svg class="size-2.5 shrink-0 text-accent" viewBox="0 0 10 10" aria-hidden="true">
+        <path d="M5 0L6.45 3.55L10 5L6.45 6.45L5 10L3.55 6.45L0 5L3.55 3.55L5 0Z" fill="currentColor"></path>
+      </svg>
+      <span class="text-13 font-medium whitespace-nowrap">{profile.name}</span>
+      <span class="label whitespace-nowrap text-accent max-sm:hidden">UX/Product Designer</span>
     </a>
 
-    <button
-      class="menu-toggle hidden cursor-pointer items-center gap-2 rounded-card border border-border px-3 py-2 font-medium js:max-md:inline-flex"
-      type="button"
-      aria-expanded="false"
-      aria-controls="site-nav"
-    >
-      <span class="flex w-4 flex-col gap-[3px]" aria-hidden="true">
-        <span class="h-0.5 bg-current"></span>
-        <span class="h-0.5 bg-current"></span>
-        <span class="h-0.5 bg-current"></span>
-      </span>
-      Menu
-    </button>
-
-    <nav
-      id="site-nav"
-      class="nav js:max-md:hidden js:max-md:absolute js:max-md:inset-x-0 js:max-md:top-full js:max-md:border-b js:max-md:border-border js:max-md:bg-bg js:max-md:px-(--gutter) js:max-md:pt-2 js:max-md:pb-6 max-md:w-full max-md:pb-3 [&.is-open]:block"
-      aria-label="Main"
-    >
-      <ul class="flex gap-2 max-md:flex-col max-md:gap-0">
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-x-6 gap-y-1">
         {
           links.map((l) => (
             <li>
               <a
                 href={l.href}
-                aria-current={l.current ? 'page' : undefined}
-                class="block rounded-card px-3 py-2 font-medium no-underline hover:bg-surface-raised aria-[current=page]:underline aria-[current=page]:decoration-case-accent aria-[current=page]:decoration-2 max-md:px-0 max-md:py-3 max-md:text-18"
+                data-overlay={l.overlay ? '' : undefined}
+                data-nav={l.label.toLowerCase()}
+                class="nav-link text-13 font-medium whitespace-nowrap text-muted no-underline transition-colors duration-150 hover:text-text aria-[current=page]:text-text"
               >
                 {l.label}
               </a>
             </li>
           ))
         }
+        <li>
+          <a
+            class="inline-flex items-center gap-1 text-13 font-medium text-muted no-underline transition-colors duration-150 hover:text-text"
+            href={`mailto:${profile.email}`}
+            >Contact
+            <svg class="size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M3 9L9 3M9 8.25V3H3.75" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </li>
+        <li class="-my-2"><ThemeToggle /></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <script>
-  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const nav = document.getElementById('site-nav');
-  if (toggle && nav) {
-    const setOpen = (open: boolean) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      nav.classList.toggle('is-open', open);
-    };
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-    nav.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
-        setOpen(false);
-        toggle.focus();
-      }
+  // Mark the nav item for what's showing: Work on the home page and case studies, otherwise
+  // About or Resume. Updated when an overlay opens or closes.
+  function markCurrent() {
+    const p = location.pathname;
+    const current = p.startsWith('/resume') ? 'resume' : p.startsWith('/about') ? 'about' : 'work';
+    document.querySelectorAll<HTMLAnchorElement>('.nav-link').forEach((a) => {
+      if (a.dataset.nav === current) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
     });
   }
+  markCurrent();
+  window.addEventListener('overlaychange', markCurrent);
 </script>

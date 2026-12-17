@@ -1,0 +1,71 @@
+---
+// Sun/moon switch between light and dark mode. The choice is remembered; until then the
+// site follows the system setting (see the script in Base.astro).
+---
+
+<button
+  type="button"
+  class="theme-toggle group relative grid size-9 cursor-pointer place-items-center rounded-pill text-muted transition-[color,background-color,scale] duration-150 ease-out hover:bg-tint hover:text-text active:scale-95"
+  aria-label="Dark mode"
+  aria-pressed="false"
+>
+  {/* Sun, shown in light mode */}
+  <svg
+    class="col-start-1 row-start-1 size-4 transition-[opacity,rotate,scale] duration-300 ease-out dark:scale-50 dark:-rotate-90 dark:opacity-0"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linecap="round"
+    aria-hidden="true"
+  >
+    <circle cx="8" cy="8" r="3"></circle>
+    <path d="M8 1.5v1.2M8 13.3v1.2M1.5 8h1.2M13.3 8h1.2M3.4 3.4l.85.85M11.75 11.75l.85.85M3.4 12.6l.85-.85M11.75 4.25l.85-.85"></path>
+  </svg>
+  {/* Moon, shown in dark mode */}
+  <svg
+    class="col-start-1 row-start-1 size-4 scale-50 rotate-90 opacity-0 transition-[opacity,rotate,scale] duration-300 ease-out dark:scale-100 dark:rotate-0 dark:opacity-100"
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.4"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z"></path>
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
+  const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
+  sync();
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      // Cross-fade the colours for a moment, then let components keep their own transitions
+      root.classList.add('theme-fade');
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {}
+      sync();
+      window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+      setTimeout(() => root.classList.remove('theme-fade'), 300);
+    }),
+  );
+
+  // Follow the system setting while the visitor hasn't picked a theme
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (saved) return;
+    root.dataset.theme = e.matches ? 'dark' : 'light';
+    sync();
+    window.dispatchEvent(new CustomEvent('themechange', { detail: root.dataset.theme }));
+  });
+</script>
