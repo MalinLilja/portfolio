@@ -31,7 +31,7 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
     <div class="sticky top-0 z-20 flex h-0 justify-end">
       <button
         type="button"
-        class="overlay-close mt-3 mr-3 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill border border-line bg-surface/90 px-4 text-13 font-medium text-text backdrop-blur-sm transition-[border-color,scale] duration-150 ease-out hover:border-accent active:scale-95 md:mt-4 md:mr-4"
+        class="overlay-close mt-3 mr-3 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill border border-line bg-surface/90 px-4 text-13 font-medium text-text backdrop-blur-sm transition-[border-color,scale] duration-(--duration-press) ease-out hover:border-accent active:scale-[0.97] md:mt-4 md:mr-4"
       >
         Close
         <svg class="size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
@@ -46,28 +46,31 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
 </dialog>
 
 <style>
-  /* Sheet slides up and the backdrop fades in; leaving is quicker than arriving */
+  /* The sheet rises and the scrim fades in; leaving is quicker than arriving and also eases
+     out, so the sheet responds at once instead of hesitating. Durations: tokens.css. */
   @media (prefers-reduced-motion: no-preference) {
     .overlay[open] .overlay-sheet {
-      animation: sheet-in 420ms var(--ease-drawer);
+      animation: sheet-in var(--duration-sheet-in) var(--ease-drawer);
     }
     .overlay[open]::backdrop {
-      animation: scrim-in 300ms ease-out;
+      animation: scrim-in var(--duration-sheet-in) var(--ease-out);
     }
     .overlay.is-closing .overlay-sheet {
-      animation: sheet-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+      animation: sheet-out var(--duration-sheet-out) var(--ease-out) forwards;
     }
     .overlay.is-closing::backdrop {
-      animation: scrim-in 220ms ease-in reverse forwards;
+      animation: scrim-out var(--duration-sheet-out) var(--ease-out) forwards;
+    }
+    /* Next case: the old content fades down a touch, the new one settles in. A transition,
+       not keyframes, so a quick second click retargets instead of restarting. */
+    .overlay-content {
+      transition:
+        opacity var(--duration-swap) var(--ease-out),
+        translate var(--duration-swap) var(--ease-out);
     }
     .overlay-content.is-swapping {
       opacity: 0;
       translate: 0 6px;
-    }
-    .overlay-content {
-      transition:
-        opacity 180ms ease-out,
-        translate 180ms var(--ease-out);
     }
   }
 
@@ -79,12 +82,17 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
   }
   @keyframes sheet-out {
     to {
-      translate: 0 32px;
+      translate: 0 24px;
       opacity: 0;
     }
   }
   @keyframes scrim-in {
     from {
+      opacity: 0;
+    }
+  }
+  @keyframes scrim-out {
+    to {
       opacity: 0;
     }
   }
@@ -96,6 +104,8 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
   const content = dialog.querySelector<HTMLElement>('.overlay-content')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const HOME_TITLE = 'Malin Lilja – Product Designer';
+  // The swap waits for the old content to fade (--duration-swap in tokens.css)
+  const swapMs = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--duration-swap')) || 180;
   const isOverlayPath = (p: string) => /^\/(work\/[^/]+|resume|about)\/?$/.test(p);
 
   // Whether the overlay's history entry was pushed from the home page in this visit, so
@@ -141,10 +151,14 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
       dialog.setAttribute('aria-label', entry.label);
       document.title = entry.title;
     };
+    // Back/Forward into a case while the sheet is still leaving: stop leaving and stay open
+    if (dialog.classList.contains('is-closing')) {
+      stopClosing();
+    }
     if (dialog.open) {
       if (!reduce.matches) {
         content.classList.add('is-swapping');
-        await new Promise((r) => setTimeout(r, 160));
+        await new Promise((r) => setTimeout(r, swapMs()));
       }
       swap();
       dialog.scrollTo({ top: 0 });
@@ -152,7 +166,6 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
     } else {
       swap();
       dialog.scrollTo({ top: 0 });
-      dialog.classList.remove('is-closing');
       dialog.showModal();
     }
     if (push) {
@@ -163,8 +176,19 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
     announce();
   }
 
-  function finishClose() {
+  let closeTimer = 0;
+  // Only the sheet's own exit ends the close, not an animation inside the case
+  const onSheetEnd = (e: AnimationEvent) => {
+    if (e.target === sheet) finishClose();
+  };
+  function stopClosing() {
+    clearTimeout(closeTimer);
+    sheet.removeEventListener('animationend', onSheetEnd);
     dialog.classList.remove('is-closing');
+  }
+
+  function finishClose() {
+    stopClosing();
     dialog.close();
     document.title = HOME_TITLE;
     opener?.focus({ preventScroll: true });
@@ -187,7 +211,9 @@ const { open = false, kind = 'case', label = '' } = Astro.props;
       finishClose();
     } else {
       dialog.classList.add('is-closing');
-      sheet.addEventListener('animationend', finishClose, { once: true });
+      sheet.addEventListener('animationend', onSheetEnd);
+      // Safety net in case animationend never fires (e.g. the tab is hidden mid-close)
+      closeTimer = window.setTimeout(finishClose, 600);
     }
     window.dispatchEvent(new CustomEvent('overlaychange'));
   }
