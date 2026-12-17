@@ -1,0 +1,23 @@
+---
+// About, as shown in the overlay at /about. A placeholder until Malin writes it: her four
+// values, and room for illustration and pottery.
+const values = ['Craft', 'Creativity', 'Curiosity', 'Compassion'];
+---
+
+<article class="flex flex-col gap-8 px-[var(--gutter)] pt-6 pb-14 md:px-14 md:pt-8" aria-labelledby="about-title">
+  <p class="label pr-28 text-muted">ABOUT</p>
+  <div class="flex flex-col gap-4">
+    <h1 id="about-title" class="font-display text-48">About me</h1>
+    <p class="max-w-[60ch] text-18 text-muted">Coming soon. This is where I'll tell you more about me, how I work, and what I make when I'm not designing.</p>
+  </div>
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {
+      values.map((v, i) => (
+        <li class="flex flex-col gap-3 rounded-lg border border-dashed border-line bg-surface p-4">
+          <span class="label text-accent">{String(i + 1).padStart(2, '0')} / VALUE</span>
+          <span class="text-23 font-semibold">{v}</span>
+        </li>
+      ))
+    }
+  </ul>
+</article>

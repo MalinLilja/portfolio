@@ -1,0 +1,262 @@
+---
+// Case studies, the resume and About open in this overlay, over the home page, and each keeps
+// its own address (/work/ilp, /resume, /about). Those pages render the home page with the
+// overlay already holding their content, so a shared link opens straight into it and search
+// engines see the real page. Links marked data-overlay load the next page's overlay content in
+// place instead of a full page load, and Back/Forward move between them.
+// Esc, the close button, a click outside the sheet or Back closes it and returns to the home page.
+
+interface Props {
+  /** Content is rendered into the overlay (on /work/*, /resume, /about) and shown on load */
+  open?: boolean;
+  /** "case", "resume" or "about": sets the sheet width */
+  kind?: 'case' | 'resume' | 'about';
+  /** Accessible name of the overlay, e.g. the case title */
+  label?: string;
+}
+
+const { open = false, kind = 'case', label = '' } = Astro.props;
+---
+
+<dialog
+  class="overlay fixed inset-0 m-0 size-full max-h-none max-w-none overflow-y-auto overscroll-contain bg-transparent p-0 text-text backdrop:bg-scrim backdrop:backdrop-blur-[2px]"
+  aria-label={label}
+  data-kind={kind}
+  data-open-on-load={open ? '' : undefined}
+>
+  <div
+    class="overlay-sheet relative mx-auto mt-4 min-h-[calc(100dvh-1rem)] w-full max-w-[1120px] rounded-t-lg bg-canvas shadow-[0_-10px_40px_-12px_var(--color-shadow)] md:mt-10 md:min-h-[calc(100dvh-2.5rem)] data-[kind=resume]:max-w-[900px] data-[kind=about]:max-w-[900px]"
+    data-kind={kind}
+  >
+    <div class="sticky top-0 z-20 flex h-0 justify-end">
+      <button
+        type="button"
+        class="overlay-close mt-3 mr-3 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-pill border border-line bg-surface/90 px-4 text-13 font-medium text-text backdrop-blur-sm transition-[border-color,scale] duration-150 ease-out hover:border-accent active:scale-95 md:mt-4 md:mr-4"
+      >
+        Close
+        <svg class="size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="overlay-content">
+      <slot />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  /* Sheet slides up and the backdrop fades in; leaving is quicker than arriving */
+  @media (prefers-reduced-motion: no-preference) {
+    .overlay[open] .overlay-sheet {
+      animation: sheet-in 420ms var(--ease-drawer);
+    }
+    .overlay[open]::backdrop {
+      animation: scrim-in 300ms ease-out;
+    }
+    .overlay.is-closing .overlay-sheet {
+      animation: sheet-out 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+    }
+    .overlay.is-closing::backdrop {
+      animation: scrim-in 220ms ease-in reverse forwards;
+    }
+    .overlay-content.is-swapping {
+      opacity: 0;
+      translate: 0 6px;
+    }
+    .overlay-content {
+      transition:
+        opacity 180ms ease-out,
+        translate 180ms var(--ease-out);
+    }
+  }
+
+  @keyframes sheet-in {
+    from {
+      translate: 0 48px;
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-out {
+    to {
+      translate: 0 32px;
+      opacity: 0;
+    }
+  }
+  @keyframes scrim-in {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.overlay')!;
+  const sheet = dialog.querySelector<HTMLElement>('.overlay-sheet')!;
+  const content = dialog.querySelector<HTMLElement>('.overlay-content')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const HOME_TITLE = 'Malin Lilja – Product Designer';
+  const isOverlayPath = (p: string) => /^\/(work\/[^/]+|resume|about)\/?$/.test(p);
+
+  // Whether the overlay's history entry was pushed from the home page in this visit, so
+  // closing can simply go Back
+  let pushedFromHome = false;
+  let opener: HTMLElement | null = null;
+  const cache = new Map<string, { html: string; title: string; kind: string; label: string }>();
+
+  const announce = () => {
+    window.dispatchEvent(new CustomEvent('overlaychange'));
+    document.dispatchEvent(new CustomEvent('content:loaded', { detail: content }));
+  };
+
+  function setKind(kind: string) {
+    dialog.dataset.kind = kind;
+    sheet.dataset.kind = kind;
+  }
+
+  async function load(path: string) {
+    if (cache.has(path)) return cache.get(path)!;
+    const res = await fetch(path, { headers: { Accept: 'text/html' } });
+    if (!res.ok) throw new Error(String(res.status));
+    const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    const d = doc.querySelector<HTMLDialogElement>('dialog.overlay');
+    const c = doc.querySelector('.overlay-content');
+    if (!d || !c) throw new Error('no overlay');
+    const entry = { html: c.innerHTML, title: doc.title, kind: d.dataset.kind ?? 'case', label: d.getAttribute('aria-label') ?? '' };
+    cache.set(path, entry);
+    return entry;
+  }
+
+  async function show(path: string, push: boolean) {
+    let entry;
+    try {
+      entry = await load(path);
+    } catch {
+      location.href = path; // fall back to a normal page load
+      return;
+    }
+    const swap = () => {
+      content.innerHTML = entry.html;
+      setKind(entry.kind);
+      dialog.setAttribute('aria-label', entry.label);
+      document.title = entry.title;
+    };
+    if (dialog.open) {
+      if (!reduce.matches) {
+        content.classList.add('is-swapping');
+        await new Promise((r) => setTimeout(r, 160));
+      }
+      swap();
+      dialog.scrollTo({ top: 0 });
+      requestAnimationFrame(() => content.classList.remove('is-swapping'));
+    } else {
+      swap();
+      dialog.scrollTo({ top: 0 });
+      dialog.classList.remove('is-closing');
+      dialog.showModal();
+    }
+    if (push) {
+      if (!isOverlayPath(location.pathname)) pushedFromHome = true;
+      // depth: how many overlay entries since the home page, so closing can go back past all
+      history.pushState({ overlay: path, depth: (history.state?.depth ?? 0) + 1 }, '', path);
+    }
+    announce();
+  }
+
+  function finishClose() {
+    dialog.classList.remove('is-closing');
+    dialog.close();
+    document.title = HOME_TITLE;
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  }
+
+  // fromHistory: Back/Forward already changed the address
+  function hide(fromHistory = false) {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    if (!fromHistory) {
+      const depth = history.state?.depth ?? 0;
+      if (pushedFromHome && depth > 0) {
+        pushedFromHome = false;
+        history.go(-depth); // popstate below closes the sheet
+        return;
+      }
+      history.pushState({}, '', '/');
+    }
+    if (reduce.matches) {
+      finishClose();
+    } else {
+      dialog.classList.add('is-closing');
+      sheet.addEventListener('animationend', finishClose, { once: true });
+    }
+    window.dispatchEvent(new CustomEvent('overlaychange'));
+  }
+
+  // Links that open in the overlay (cards, About, Resume, Next case)
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-overlay]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    e.preventDefault();
+    if (url.pathname === location.pathname && dialog.open) return;
+    if (!dialog.open) opener = a;
+    show(url.pathname, true);
+  });
+
+  // Plain links to the home page from inside the overlay (e.g. the header's Work) close it
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/#"], a[href="/"]');
+    if (!a || !dialog.open || dialog.contains(a) === false) return;
+    e.preventDefault();
+    hide();
+  });
+
+  dialog.querySelector('.overlay-close')!.addEventListener('click', () => hide());
+  dialog.addEventListener('cancel', (e) => {
+    e.preventDefault(); // Esc: animate out instead of closing at once
+    hide();
+  });
+  // A click on the dimmed area outside the sheet
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) hide();
+  });
+
+  // Contents list in a case: scroll within the sheet (no #hash, so Back still closes it),
+  // and highlight the section being read
+  dialog.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('.case-toc a[href^="#"]');
+    if (!a) return;
+    e.preventDefault();
+    const target = content.querySelector(`[id="${CSS.escape(a.hash.slice(1))}"]`);
+    target?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  let spy: IntersectionObserver | null = null;
+  document.addEventListener('content:loaded', () => {
+    spy?.disconnect();
+    const links = [...content.querySelectorAll<HTMLAnchorElement>('.case-toc a[href^="#"]')];
+    if (!links.length) return;
+    const targets = links.map((a) => content.querySelector(`[id="${CSS.escape(a.hash.slice(1))}"]`)).filter(Boolean) as Element[];
+    const mark = (id: string) => links.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${id}`)));
+    mark(targets[0]?.id ?? '');
+    spy = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((en) => en.isIntersecting);
+        if (visible.length) mark(visible[0].target.id);
+      },
+      { root: dialog, rootMargin: '0px 0px -70% 0px' },
+    );
+    targets.forEach((t) => spy!.observe(t));
+  });
+
+  window.addEventListener('popstate', () => {
+    if (isOverlayPath(location.pathname)) show(location.pathname, false);
+    else hide(true);
+  });
+
+  // Opened straight from a shared link: show the overlay that the page rendered
+  if (dialog.hasAttribute('data-open-on-load')) {
+    dialog.showModal();
+    announce();
+  }
+</script>

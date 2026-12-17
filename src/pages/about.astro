@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import HomeView from '../components/HomeView.astro';
+import Overlay from '../components/Overlay.astro';
+import AboutView from '../components/AboutView.astro';
+---
+
+<Base title="About – Malin Lilja" description="About Malin Lilja, product designer in Göteborg.">
+  <HomeView />
+  <Overlay slot="overlay" open kind="about" label="About">
+    <AboutView />
+  </Overlay>
+</Base>

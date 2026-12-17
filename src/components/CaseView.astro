@@ -1,0 +1,161 @@
+---
+// One case study, as shown in the overlay. Figma: pages "Case 01 · ILP VFX" to
+// "Case 05 · Länsförsäkringar". Overview (title, details, cover art, problem / design intent /
+// outcome), a contents list, the story from Markdown, the insight, and the next case.
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { hideGaps } from '../lib/brackets';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+  index: number;
+  total: number;
+}
+
+const { entry, next, index, total } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const pad = (n: number) => String(n).padStart(2, '0');
+const timeline = hideGaps(d.tldr.timeline);
+const insight = hideGaps(d.tldr.insight);
+const sections = headings.filter((h) => h.depth === 2);
+const glance = [
+  { title: 'Problem', text: hideGaps(d.tldr.problem) },
+  { title: 'Design intent', text: hideGaps(d.tldr.designIntent ?? d.tldr.whatIDid) },
+  { title: 'Outcome', text: hideGaps(d.tldr.result), tint: true },
+].filter((g) => g.text);
+const shot = d.coverShot ?? d.hero;
+const shotAlt = d.coverShot ? (d.coverShotAlt ?? '') : d.heroAlt;
+const side = d.glance === 'side';
+---
+
+<article class="case flex flex-col gap-12 px-[var(--gutter)] pt-6 pb-10 md:px-14 md:pt-8" aria-labelledby="case-title">
+  <div class="flex items-center justify-between gap-4 pr-28">
+    <p class="text-13 font-medium">Malin Lilja</p>
+    <p class="label whitespace-pre text-muted max-sm:hidden">CASE STUDY  /  {pad(index)} OF {pad(total)}</p>
+  </div>
+
+  {/* Overview */}
+  <div class="flex flex-col gap-8">
+    <div class="flex flex-col gap-4">
+      <p class="label whitespace-pre-wrap text-accent">{d.client.toUpperCase()}{timeline && `  /  ${timeline}`}</p>
+      <h1 id="case-title" class="font-display text-48 text-text">{d.pageTitle ?? d.title}</h1>
+      {d.tldr.brief && <p class="text-18 text-muted">{hideGaps(d.tldr.brief)}</p>}
+    </div>
+
+    <dl class="grid gap-3 rounded-lg border border-line bg-surface p-4 sm:grid-cols-4">
+      <div class="flex flex-col gap-3">
+        <dt class="label text-accent">TIME</dt>
+        <dd class="text-13 font-medium">{timeline}</dd>
+      </div>
+      <div class="flex flex-col gap-3">
+        <dt class="label text-accent">ROLE</dt>
+        <dd class="text-14">{hideGaps(d.tldr.role)}</dd>
+      </div>
+      {
+        d.tldr.team && (
+          <div class="flex flex-col gap-3 sm:col-span-2">
+            <dt class="label text-accent">TEAM</dt>
+            <dd class="text-14">{hideGaps(d.tldr.team)}</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    <div class:list={['flex gap-6', side ? 'max-lg:flex-col lg:items-stretch' : 'flex-col']}>
+      {/* Cover art with the product screenshot on top */}
+      <div
+        class:list={[
+          'relative flex min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg p-[clamp(16px,5%,48px)]',
+          side ? 'min-h-[clamp(260px,40vw,480px)]' : 'min-h-[clamp(220px,32vw,350px)]',
+        ]}
+      >
+        {d.cover && <Image class="absolute inset-0 size-full object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
+        <Image
+          class="relative h-auto max-h-[296px] w-auto max-w-full rounded-sm border border-line object-contain shadow-[0_10px_24px_0_var(--color-shadow)] lg:max-w-[523px]"
+          src={shot}
+          alt={shotAlt}
+          widths={[520, 1046]}
+          sizes="(min-width: 720px) 523px, 90vw"
+          loading="eager"
+          data-zoomable
+        />
+      </div>
+
+      {/* Problem, design intent and outcome */}
+      <div class:list={['flex gap-4', side ? 'flex-col lg:max-w-[320px] lg:flex-1 max-lg:md:flex-row' : 'max-md:flex-col']}>
+        {
+          glance.map((g) => (
+            <section class:list={['flex flex-1 flex-col gap-3 rounded-lg border border-line p-4', g.tint ? 'bg-tint' : 'bg-surface']}>
+              <h2 class="text-23 font-semibold">{g.title}</h2>
+              <p class="text-14 text-muted">{g.text}</p>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  {/* Story, with a contents list beside it on wide screens */}
+  <div class="flex items-start gap-12">
+    {
+      sections.length > 1 && (
+        <nav
+          class="case-toc sticky top-20 hidden w-[240px] shrink-0 flex-col gap-3 rounded-lg border border-line bg-surface p-4 lg:flex"
+          aria-label="Contents"
+        >
+          <p class="label text-muted">CONTENTS</p>
+          <ol class="flex flex-col gap-1">
+            {[...sections.map((h) => ({ slug: h.slug, text: h.text })), ...(insight ? [{ slug: 'insight', text: 'Insight' }] : [])].map((s, i) => (
+              <li>
+                <a
+                  href={`#${s.slug}`}
+                  class="relative flex items-center gap-3 rounded-sm p-2 text-14 text-text no-underline transition-colors duration-150 hover:bg-tint aria-[current=true]:bg-tint"
+                >
+                  <span class="label text-muted">{pad(i + 2)}</span>
+                  <span class="flex-1">{s.text}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
+
+    <div class="flex min-w-0 flex-1 flex-col gap-12">
+      <div class="case-prose min-w-0">
+        <Content />
+      </div>
+
+      {
+        insight && (
+          <section id="insight" class="flex scroll-mt-24 flex-col gap-3 rounded-lg bg-tint p-6">
+            <h2 class="label text-accent">INSIGHT</h2>
+            <p class="text-18">{insight}</p>
+          </section>
+        )
+      }
+    </div>
+  </div>
+
+  {/* Next case */}
+  <a
+    href={`/work/${next.id}`}
+    data-overlay
+    class="group grid gap-6 rounded-lg border border-line bg-surface p-6 no-underline transition-colors duration-150 hover:border-accent sm:grid-cols-2"
+  >
+    <span class="flex flex-col gap-2">
+      <span class="label text-muted">MALIN LILJA / SELECTED WORK</span>
+      <span class="text-13 font-medium">portfolio.lium.design/work/{entry.id}</span>
+    </span>
+    <span class="flex flex-col gap-2">
+      <span class="label whitespace-pre-wrap text-accent">NEXT CASE  /  {next.data.client.toUpperCase()}</span>
+      <span class="text-13 font-medium"
+        >{next.data.title}
+        <span class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1" aria-hidden="true">→</span></span
+      >
+    </span>
+  </a>
+</article>
