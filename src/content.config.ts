@@ -29,6 +29,26 @@ const work = defineCollection({
       // Big tile in the summary bento: why the project existed
       purpose: z.string().optional(),
       hero: image(),
+      // Portfolio 2.0 (Figma "Portfolio 2.0"):
+      // Cover art on the home page card and behind the screenshot at the top of the case.
+      // Placeholders from Figma for now (src/assets/covers/).
+      cover: image().optional(),
+      // A different picture on the home page card only (ILP: the approved banner)
+      cardCover: image().optional(),
+      // The screenshot laid over the cover art at the top of the case
+      coverShot: image().optional(),
+      coverShotAlt: z.string().optional(),
+      // Case page title, when it differs from the card title
+      pageTitle: z.string().optional(),
+      // Home page card: one line under the title, and the method tags under that
+      cardText: z.string().optional(),
+      cardTags: z.array(z.string()).default([]),
+      // Filter chips on the home page this case shows up under
+      filters: z
+        .array(z.enum(['Workflow mapping', 'Design systems', 'Product ownership', 'Adoption & onboarding']))
+        .default([]),
+      // Problem / design intent / outcome next to the cover art ("side") or in a row under it
+      glance: z.enum(['side', 'row']).default('row'),
       // Up to three pictures laid over the liquid background on the home page card (the first
       // one gets heroAlt); spots without a picture show an empty frame. `cardImages: []` gives
       // three empty frames. Left out, the card shows the hero picture.
@@ -110,6 +130,19 @@ const site = defineCollection({
         }))
       .default([]),
     beyondWork: z.string().optional(),
+    // Portfolio 2.0 resume overlay (cv.md)
+    resume: z
+      .object({
+        role: z.string(),
+        intro: z.string(),
+        jobs: z.array(z.object({ org: z.string(), role: z.string(), years: z.string(), text: z.array(z.string()) })),
+        education: z.object({ degree: z.string(), school: z.string(), years: z.string() }),
+        skills: z.array(z.string()),
+        tools: z.string(),
+        languages: z.array(z.string()),
+        beyondWork: z.array(z.object({ title: z.string().optional(), text: z.string() })),
+      })
+      .optional(),
     practice: z
       .object({
         hidden: z.boolean().default(false),

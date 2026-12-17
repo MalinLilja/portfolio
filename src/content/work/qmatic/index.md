@@ -2,6 +2,11 @@
 title: A new SaaS appointment platform, and the design system behind it
 client: Qmatic
 order: 3
+# Portfolio 2.0 (from the Figma design)
+cover: ../../../assets/covers/qmatic.jpg
+cardText: Accessible white-label booking and configurable staff tools, supported by a shared design system.
+cardTags: [Design systems, Accessibility]
+filters: [Design systems]
 accent: qmatic
 summary: A new SaaS appointment platform and the design system behind it.
 description: How Malin Lilja researched and designed Qmatic's new SaaS appointment platform, owned its design system backlog and introduced Lean UX as Agile Team Lead.

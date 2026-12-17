@@ -2,6 +2,11 @@
 title: Helping shipping companies order the most profitable speed
 client: SmartOpt
 order: 2
+# Portfolio 2.0 (from the Figma design)
+cover: ../../../assets/covers/smartopt.jpg
+cardText: An expert fuel and speed calculation turned into a product, from pre-study to launch.
+cardTags: [Workflow mapping, Design systems, Product ownership]
+filters: [Workflow mapping, Design systems, Product ownership]
 accent: smartopt
 summary: A fuel optimization app for shipping, from pre-study to launch.
 description: How Malin Lilja took SmartOpt, a fuel optimization app for the freight industry, from pre-study to launch as product designer and product owner.

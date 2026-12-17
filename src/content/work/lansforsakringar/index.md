@@ -2,6 +2,11 @@
 title: Five internal services for a regional insurer, including a GDPR compliance tool
 client: Länsförsäkringar
 order: 4
+# Portfolio 2.0 (from the Figma design)
+cover: ../../../assets/covers/lansforsakringar.jpg
+cardText: Tailored workflows made internal processes more consistent and compliance documentation easier for staff.
+cardTags: [Workflow mapping, Product ownership, Adoption & onboarding]
+filters: [Workflow mapping, Product ownership, Adoption & onboarding]
 accent: lansforsakringar
 summary: 5 internal services, including a GDPR compliance tool.
 description: How Malin Lilja owned design and project management for 5 internal services at Länsförsäkringar Göteborg och Bohuslän, including the GDPR tool Personuppgiftskollen.

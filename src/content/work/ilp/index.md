@@ -4,6 +4,14 @@
 title: Planning platform for VFX
 client: ILP VFX
 order: 0
+# Portfolio 2.0 (from the Figma design)
+cover: ../../../assets/covers/ilp.jpg
+cardCover: ./ilp-banner.webp
+pageTitle: Resource planning platform for VFX production
+cardText: A modular planning platform for studio teams, starting with skill mapping and growing into crewing and bid comparison.
+cardTags: [Service blueprinting, shadcn-based design system, usability testing, adoption-first rollout]
+filters: [Workflow mapping, Design systems, Adoption & onboarding]
+glance: side
 accent: ilp
 summary: Planning platform for VFX, from research to live product.
 description: How Malin Lilja designed a planning platform that brings crewing and bidding together at ILP VFX, replacing a legacy system and disconnected spreadsheets.

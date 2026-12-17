@@ -2,6 +2,14 @@
 title: Getting a residual value tool adopted by the people meant to use it
 client: Ziklo
 order: 1
+# Portfolio 2.0 (from the Figma design)
+cover: ../../../assets/covers/ziklo.jpg
+coverShot: ./project-board.jpg
+coverShotAlt: Ziklo RVE's project board, with car models in columns for residual value analysis, the council and decision, and activation.
+cardText: A valuation workflow and scorecard rebuilt around how car-finance analysts actually work.
+cardTags: [Workflow mapping, Adoption & onboarding]
+filters: [Workflow mapping, Adoption & onboarding]
+glance: side
 accent: ziklo
 summary: Getting a residual value tool adopted by the people meant to use it.
 description: How Malin Lilja redesigned Ziklo's residual value tool around the team's real valuation process, and supported its rollout.
