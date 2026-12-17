@@ -24,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           ['All work', ...FILTERS].map((f, i) => (
             <button
               type="button"
-              class="filter-chip min-h-9 cursor-pointer rounded-sm border border-line bg-surface px-3 py-2 text-13 font-medium text-text transition-[background-color,border-color,color,scale] duration-150 ease-out hover:border-accent active:scale-[0.97] aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
+              class="filter-chip min-h-9 cursor-pointer rounded-sm border border-line bg-surface px-3 py-2 text-13 font-medium text-text transition-[background-color,border-color,color,scale] duration-(--duration-press) ease-out hover:border-accent active:scale-[0.97] aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-on-accent"
               aria-pressed={i === 0 ? 'true' : 'false'}
               data-filter={i === 0 ? '' : f}
             >
@@ -46,11 +46,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
               <a
                 href={`/work/${c.id}`}
                 data-overlay
-                class="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface text-left no-underline transition-[border-color,translate,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_10px_24px_-12px_var(--color-shadow)]"
+                class="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface text-left no-underline transition-[border-color,translate,box-shadow,scale] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent hover:shadow-[0_10px_24px_-12px_var(--color-shadow)] active:scale-[0.99] active:duration-(--duration-press)"
               >
                 <div class:list={['relative w-full overflow-hidden', i === 0 ? 'h-[clamp(180px,33vw,265px)]' : 'h-[148px]']}>
                   <Image
-                    class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    class="size-full object-cover transition-transform duration-400 ease-out group-hover:scale-[1.03]"
                     src={cover}
                     alt=""
                     widths={[480, 806, 1612]}
@@ -88,21 +88,35 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <script>
-  // Filter the cards in place. Cards that leave fade and shrink away; the rest close the gap.
+  // Filter the cards in place. Cards that leave fade and shrink away; the rest close the gap,
+  // and returning cards settle in one after another. Every animation can be interrupted: a
+  // quick second click cancels a card's exit instead of letting it hide a card that matches.
   const chips = document.querySelectorAll<HTMLButtonElement>('.filter-chip');
   const items = [...document.querySelectorAll<HTMLElement>('.work-item')];
   const count = document.querySelector('.work-count');
   const status = document.querySelector('.filter-status');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const leaving = new Map<HTMLElement, Animation>();
+  const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const ms = (name: string, fallback: number) => parseFloat(token(name)) || fallback;
 
   chips.forEach((chip) =>
     chip.addEventListener('click', () => {
       const f = chip.dataset.filter ?? '';
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      const ease = token('--ease-out') || 'ease-out';
       let shown = 0;
+      let entering = 0;
       items.forEach((item) => {
         const match = !f || (item.dataset.filters ?? '').split('|').includes(f);
         if (match) shown++;
+        const exit = leaving.get(item);
+        if (match && exit) {
+          // Was on its way out: turn it around from where it is
+          leaving.delete(item);
+          exit.reverse();
+          return;
+        }
         if (match === !item.hidden) return;
         if (match) {
           item.hidden = false;
@@ -112,14 +126,24 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 { opacity: 0, transform: 'translateY(8px) scale(0.98)' },
                 { opacity: 1, transform: 'none' },
               ],
-              { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+              // Short, slightly uneven stagger so a group reads as one motion
+              { duration: ms('--duration-filter-in', 260), delay: [0, 40, 70, 95, 115][Math.min(entering++, 4)], easing: ease, fill: 'backwards' },
             );
         } else if (reduce.matches) {
           item.hidden = true;
         } else {
-          item
-            .animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.98)' }], { duration: 140, easing: 'ease-out' })
-            .finished.then(() => (item.hidden = true));
+          const anim = item.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.98)' }], {
+            duration: ms('--duration-filter-out', 140),
+            easing: ease,
+          });
+          leaving.set(item, anim);
+          anim.finished
+            .then(() => {
+              if (leaving.get(item) !== anim) return;
+              leaving.delete(item);
+              item.hidden = true;
+            })
+            .catch(() => {});
         }
       });
       if (count) count.textContent = String(shown).padStart(2, '0');
