@@ -1,86 +1,134 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
-/* Without JavaScript the mobile menu stays open (see Header) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant js (&:where(.js, .js *));
-@custom-variant no-js (&:where(html:not(.js), html:not(.js) *));
+
+/* Fonts from Google Fonts, self-hosted (Latin subset) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(/fonts/inter-var.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/dm-sans-600.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/dm-serif-display.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/ibm-plex-mono-500.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Londrina Sketch';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/fonts/londrina-sketch.woff2) format('woff2');
+}
 
 @layer base {
-  html {
-    scroll-padding-top: calc(var(--header-height) + --spacing(4));
-  }
-
   body {
-    @apply bg-bg font-body text-16 leading-body text-text antialiased;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-display leading-tight font-heading tracking-[-0.01em] text-balance;
+    @apply bg-canvas font-body text-14 text-text antialiased;
   }
 
   p {
     text-wrap: pretty;
   }
 
-  /* Links are underlined unless a component says otherwise (no-underline) */
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
   a {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
-
-    &:hover {
-      text-decoration-thickness: 2px;
-    }
   }
 
   :focus-visible {
-    @apply rounded-[4px] outline-3 outline-offset-3 outline-focus;
+    @apply rounded-[4px] outline-2 outline-offset-2 outline-focus;
   }
 
   ::selection {
     @apply bg-accent text-on-accent;
   }
+
+  /* No page scroll behind an open overlay */
+  html:has(dialog.overlay[open]) {
+    overflow: hidden;
+  }
 }
 
-@utility container-page {
+@utility container-home {
   width: 100%;
-  max-width: calc(var(--container-content) + 2 * var(--gutter));
+  max-width: calc(var(--container-home) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
 
-/* Supporting type: Bitcount dots, sentence case, muted. Medium weight keeps the dots
-   distinct; bold fills them into blocks. */
-@utility eyebrow {
-  @apply font-support text-17 font-medium tracking-normal text-text-muted;
+/* Portfolio/Label: IBM Plex Mono 11, used for eyebrows, meta lines and captions */
+@utility label {
+  @apply font-label text-11 font-medium;
 }
 
-/* Long-form text generated from Markdown: case study bodies and the CV */
+/* Theme switch: colours cross-fade instead of snapping (set briefly by the toggle) */
+html.theme-fade,
+html.theme-fade * {
+  transition:
+    background-color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    color 240ms var(--ease-out) !important;
+}
+
+/* Case study bodies, generated from Markdown */
 @layer components {
-  .prose {
-    max-width: var(--container-reading);
+  .case-prose {
+    counter-reset: section 1;
 
     & > * + * {
       margin-top: --spacing(4);
     }
 
+    /* Each section opens with "02 / CASE STUDY" (01 is the overview above) */
     & h2 {
-      @apply mt-16 text-26;
+      @apply mt-12 font-heading text-32 font-semibold scroll-mt-24;
+      counter-increment: section;
+
+      &::before {
+        @apply label mb-4 block tracking-[0.05em] text-accent;
+        content: counter(section, decimal-leading-zero) ' / CASE STUDY';
+      }
+    }
+
+    & > h2:first-child {
+      margin-top: 0;
     }
 
     & h3 {
-      @apply mt-8 text-22;
+      @apply mt-8 text-23 font-semibold;
     }
 
-    & :is(h2, h3) + * {
-      margin-top: --spacing(4);
+    & strong {
+      font-weight: 600;
     }
 
     & :is(ul, ol) {
-      padding-left: 1.25em;
+      padding-left: 1.5em;
     }
 
     & ul {
@@ -92,57 +140,23 @@
     }
 
     & li + li {
-      margin-top: --spacing(2);
-    }
-
-    & li::marker {
-      color: var(--color-case-accent);
-    }
-
-    & strong {
-      font-weight: 650;
+      margin-top: --spacing(1);
     }
 
     & a {
-      text-decoration: underline;
+      @apply text-accent;
     }
 
     & blockquote {
-      @apply border-l-3 border-case-accent pl-6 text-22 leading-[1.45];
+      @apply border-l-2 border-accent pl-5 text-18;
     }
 
-    /* Figures are as wide as the text column */
     & > :is(.figure, .image-pair, .carousel) {
-      margin-block: --spacing(12);
-    }
-
-    /* Carousel (after a <!-- carousel: Label --> line): scroll sideways, buttons added by CarouselControls */
-    & .carousel-track {
-      @apply relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 md:gap-6;
-      scrollbar-width: thin;
-
-      &:focus-visible {
-        @apply rounded-media outline-2 outline-offset-4 outline-case-accent;
-      }
-
-      & .figure {
-        /* self-start: a stretched slide would let the zoom button (h-full) cover the caption */
-        @apply m-0 w-[85%] flex-none self-start snap-center;
-      }
-
-      & .figure img {
-        @apply aspect-3/2 max-h-none w-full object-contain;
-      }
+      margin-block: --spacing(8);
     }
 
     & .image-pair {
-      /* items-start: a stretched cell would let the zoom button (h-full) cover the caption */
-      @apply grid items-start gap-6 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))];
-
-      /* Three or more pictures (a gallery): two per row */
-      &:has(> :nth-child(3)) {
-        @apply md:grid-cols-2;
-      }
+      @apply grid items-start gap-6;
 
       & .figure {
         margin: 0;
@@ -152,22 +166,93 @@
 
   .figure {
     & img {
-      @apply mx-auto h-auto max-h-[min(80vh,640px)] w-auto max-w-full rounded-media border border-border bg-surface;
+      @apply h-auto max-h-[min(70vh,560px)] w-auto max-w-full cursor-zoom-in rounded-sm border border-line bg-surface;
     }
 
     & figcaption {
-      @apply mt-3 text-14 text-text-muted;
+      @apply label mt-2 text-muted;
+    }
+  }
+
+  /* Concept gallery: a Markdown carousel becomes a sideways strip on small screens and,
+     from md up, the isometric stage from the Figma frame "Concept explorations · Isometric
+     motion": the pictures lie on a tilted plane and drift slowly back and forth. */
+  .case-prose .carousel {
+    & .carousel-track {
+      @apply flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3;
+
+      & .figure {
+        @apply m-0 w-[80%] flex-none snap-center;
+      }
+
+      & .figure img {
+        @apply aspect-3/2 max-h-none w-full object-contain;
+      }
+    }
+  }
+
+  @media (width >= 720px) {
+    .case-prose .carousel {
+      @apply relative border-y border-line pt-6 pb-10;
+
+      & .carousel-track {
+        @apply relative block h-[clamp(420px,58vw,720px)] overflow-hidden rounded-sm bg-tint p-0;
+        background-image: none;
+
+        /* The isometric grid lines */
+        &::before {
+          content: '';
+          @apply absolute inset-0 bg-line;
+          mask: url(/isometric-grid.svg) center / 100% 100% no-repeat;
+        }
+
+        & .figure {
+          @apply absolute w-auto;
+          animation: iso-drift 24s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+
+          & img {
+            @apply aspect-auto size-full rounded-md border border-line bg-surface object-contain p-[1%];
+            transform: rotateX(54.736deg) rotateZ(45deg);
+            box-shadow: 10px 14px 22px 0 var(--color-shadow);
+          }
+
+          & figcaption {
+            @apply sr-only;
+          }
+        }
+
+        /* Positions from the Figma stage, in Markdown order: sketch, crewing, forecast,
+           people, a show's crew, all shows, bid summary */
+        & .figure:nth-child(1) { inset: -4% 64% 70% 20%; }
+        & .figure:nth-child(2) { inset: -1.6% 50.6% 64.6% 0; }
+        & .figure:nth-child(3) { inset: 8.3% -17.7% 50% 68.2%; }
+        & .figure:nth-child(4) { inset: 28.2% 9.9% 30% 40.7%; }
+        & .figure:nth-child(5) { inset: 46.3% 40.8% 15.9% 9.7%; }
+        & .figure:nth-child(6) { inset: 59.4% -29.9% -0.1% 80.5%; }
+        & .figure:nth-child(7) { inset: 75.5% 0.3% -16.4% 50.3%; }
+      }
+
+      &::after {
+        @apply label absolute bottom-3 left-0 text-muted uppercase;
+        content: attr(aria-label);
+      }
+    }
+  }
+
+  @keyframes iso-drift {
+    50% {
+      translate: 50px 28.868px;
     }
   }
 
   /* Image fade-in once loaded (set by ImageZoom) */
   @media (prefers-reduced-motion: no-preference) {
-    .js .prose .figure img {
+    .js .case-prose .figure img {
       opacity: 0;
-      transition: opacity 600ms var(--ease-out);
+      transition: opacity 500ms var(--ease-out);
     }
 
-    .js .prose .figure img.is-loaded {
+    .js .case-prose .figure img.is-loaded {
       opacity: 1;
     }
   }
@@ -178,6 +263,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -187,38 +273,21 @@
 @media print {
   @page {
     size: A4;
-    margin: 14mm 16mm;
+    margin: 0;
   }
 
-  :root {
-    --color-bg: #ffffff;
+  html,
+  html[data-theme="dark"] {
+    --color-canvas: #ffffff;
     --color-surface: #ffffff;
-    --color-surface-raised: #ffffff;
-    --color-border: #d5d8e1;
-    --color-text: #15151d;
-    --color-text-muted: #45455a;
-    --color-accent: #4b3fc4;
-    --color-case-accent: #4b3fc4;
-    --color-case-accent-strong: #4b3fc4;
-    --text-48: 2rem;
+    --color-text: #171c29;
+    --color-muted: #4d586c;
+    --color-line: #dadbe5;
+    --color-accent: #0057ba;
     color-scheme: light;
-  }
-
-  body {
-    font-size: 10pt;
-    line-height: 1.45;
   }
 
   a {
     text-decoration: none;
-  }
-
-  h2,
-  h3 {
-    break-after: avoid;
-  }
-
-  li {
-    break-inside: avoid;
   }
 }
