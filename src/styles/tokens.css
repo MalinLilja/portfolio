@@ -106,10 +106,23 @@
   --breakpoint-md: 720px;
   --breakpoint-lg: 1080px;
 
-  /* Motion */
+  /* Motion. Easing: ease-out for anything entering or leaving (never ease-in: it feels
+     slow to respond), ease-in-out for things moving on screen, drawer for the sheet. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Durations (plain variables: Tailwind has no duration theme). Leaving is always quicker
+   than arriving. Used in component styles and read by scripts. */
+:root {
+  --duration-press: 140ms; /* buttons and cards scaling down on press */
+  --duration-swap: 180ms; /* overlay content swapping to the next case */
+  --duration-filter-in: 260ms; /* cards returning when a filter changes */
+  --duration-filter-out: 140ms; /* cards leaving */
+  --duration-theme: 240ms; /* colours cross-fading on a theme switch */
+  --duration-sheet-in: 420ms; /* the overlay sheet rising */
+  --duration-sheet-out: 200ms; /* and dropping away */
 }
 
 :root {
