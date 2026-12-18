@@ -27,9 +27,9 @@ const glance = [
   { title: 'Design intent', text: hideGaps(d.tldr.designIntent ?? d.tldr.whatIDid) },
   { title: 'Outcome', text: hideGaps(d.tldr.result), tint: true },
 ].filter((g) => g.text);
-// ILP (Figma, Dec 18 2026): the cover art is the hero's grainy swirl (src/lib/swirl.ts),
-// with the pilot video in a laptop that bleeds off both sides
-const swirl = d.accent === 'ilp';
+// ILP (Dec 18 2026): the cover is a flat lavender with the hero's grain (no swirl), and the
+// pilot video plays in a laptop that fits inside the box
+const grainy = d.accent === 'ilp';
 const shot = d.coverShot ?? d.hero;
 const shotAlt = d.coverShot ? (d.coverShotAlt ?? '') : d.heroAlt;
 const side = d.glance === 'side';
@@ -73,38 +73,32 @@ const side = d.glance === 'side';
       <div
         class:list={[
           'relative flex min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg',
-          swirl ? 'p-4 md:p-6' : 'p-[clamp(16px,5%,48px)]',
+          grainy && 'grain bg-swirl-mid',
+          grainy ? 'p-4 md:p-6' : 'p-[clamp(16px,5%,48px)]',
           side ? 'min-h-[clamp(260px,40vw,480px)]' : 'min-h-[clamp(220px,32vw,350px)]',
         ]}
       >
-        {d.cover && !swirl && <Image class="absolute inset-0 size-full! max-w-none object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
-        {
-          swirl && (
-            <div
-              class="grain-swirl absolute inset-0 bg-[radial-gradient(80%_100%_at_65%_45%,var(--color-swirl-mid),var(--color-swirl-light))]"
-              aria-hidden="true"
-            >
-              <canvas class="absolute inset-0 size-full" />
-            </div>
-          )
-        }
+        {d.cover && !grainy && <Image class="absolute inset-0 size-full! max-w-none object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
         {
           d.heroVideo && !d.coverShot ? (
             /* The approved crewing pilot recording (names blurred, address bar cropped) */
             /* In the laptop from Figma's case cover; whole laptop fits inside the box (Malin, Dec 18 2026); the screen is 72.9% × 85.8% of the drawing */
-            <div class="relative w-full">
-              <div class="w-full drop-shadow-[0_10px_24px_var(--color-shadow)] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" set:html={laptop} />
-              <video
-                class="absolute top-[2.68%] left-[13.55%] h-[85.81%] w-[72.9%] rounded-t-[1%] bg-black object-cover"
-                src={d.heroVideo.src}
-                poster={d.heroVideo.poster}
-                controls
-                muted
-                playsinline
-                preload="metadata"
-                aria-label={d.heroVideo.label}
-              />
-            </div>
+            <figure class="flex w-full flex-col items-center gap-3">
+              <div class="relative w-full">
+                <div class="w-full drop-shadow-[0_10px_24px_var(--color-shadow)] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" set:html={laptop} />
+                <video
+                  class="absolute top-[2.68%] left-[13.55%] h-[85.81%] w-[72.9%] rounded-t-[1%] bg-black object-cover"
+                  src={d.heroVideo.src}
+                  poster={d.heroVideo.poster}
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                  aria-label={d.heroVideo.label}
+                />
+              </div>
+              {d.heroVideo.note && <figcaption class="text-center text-13 text-text italic">{d.heroVideo.note}</figcaption>}
+            </figure>
           ) : (
             <Image
               class="relative h-auto max-h-[296px] w-auto max-w-full rounded-sm border border-line object-contain shadow-[0_10px_24px_0_var(--color-shadow)] lg:max-w-[523px]"

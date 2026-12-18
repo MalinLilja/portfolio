@@ -81,6 +81,24 @@
   padding-inline: var(--gutter);
 }
 
+/* Film grain without the swirl (ILP case cover, Dec 18 2026): SVG noise over the element's
+   own background. The noise is greyscale, so it works on any token colour in both themes. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.4;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.4 0 0 0 -0.2 1.4 0 0 0 -0.2 1.4 0 0 0 -0.2 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
 /* Portfolio/Label: IBM Plex Mono 11, used for eyebrows, meta lines and captions */
 @utility label {
   @apply font-label text-11 font-medium;

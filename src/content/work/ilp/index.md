@@ -34,6 +34,7 @@ heroVideo:
   src: /work/ilp/crewing-pilot.mp4
   poster: /work/ilp/crewing-pilot.jpg
   label: "Screen recording of crewing in the pilot: a timeline of shows with their crew slots, a slot opened to see its assignment and matching artists, then filtering by discipline and grouping people. Names are blurred."
+  note: "*I know it's a little jumpy. I tried my best to mask sensitive information"
 heroAlt: A dark timeline view of all crews, with shows as coloured bars from April 2026 to February 2027, FX supervisor slots under each show, and a list of people below. Names are masked.
 tldr:
   company: ILP VFX, one of Scandinavia's largest VFX and animation studios (200+ people)
