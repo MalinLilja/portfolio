@@ -41,8 +41,10 @@ const cases = (await getCollection('work')).sort((a, b) => a.data.order - b.data
                     />
                     )}
                   {d.cardFloat && (
-                    <div class="ilp-float pointer-events-none absolute top-[11.75%] left-[42.4%] w-[63.6%]">
+                    <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                      <div class="ilp-float w-[60%] md:w-[52%]">
                       <Image class="h-auto w-full transition-transform duration-400 ease-out group-hover:scale-[1.03]" src={d.cardFloat} alt="" widths={[520, 1024]} sizes="(min-width: 920px) 512px, 64vw" loading={i < 2 ? 'eager' : 'lazy'} />
+                      </div>
                     </div>
                   )}
                   {d.cardBadge && (

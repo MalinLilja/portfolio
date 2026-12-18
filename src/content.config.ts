@@ -35,7 +35,7 @@ const work = defineCollection({
       cover: image().optional(),
       // A different picture on the home page card only (ILP: the approved banner)
       cardCover: image().optional(),
-      // A picture floating over cardCover (ILP's laptop, Figma card group at 42.4% / 11.75%, 63.6% wide)
+      // A picture floating over cardCover (ILP's laptop, centred, floating)
       cardFloat: image().optional(),
       // A finished picture that fills the cover box at the top of the case, instead of
       // cover art + screenshot (Ziklo: Figma's isometric stage, Dec 18 2026). Alt: coverShotAlt.
