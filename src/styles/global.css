@@ -267,8 +267,8 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
 
         /* Positions from the Figma stage, in Markdown order: sketch, crewing, forecast,
            people, a show's crew, all shows, bid summary */
-        /* The sketch sits on top, as in Figma, so it isn't hidden behind the crewing view */
-        & .figure:nth-child(1) { inset: -17% 14% 81% 50%; z-index: 1; }
+        /* The sketch lies under the others, as in Figma: top centre, between crewing and forecast */
+        & .figure:nth-child(1) { inset: -17% 21% 81% 43%; }
         & .figure:nth-child(2) { inset: -1.6% 50.6% 64.6% 0; }
         & .figure:nth-child(3) { inset: 8.3% -17.7% 50% 68.2%; }
         & .figure:nth-child(4) { inset: 28.2% 9.9% 30% 40.7%; }
