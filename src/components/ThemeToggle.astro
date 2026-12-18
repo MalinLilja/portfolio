@@ -41,7 +41,7 @@
   const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
   let fadeTimer = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const fadeMs = () => parseFloat(getComputedStyle(root).getPropertyValue('--duration-theme')) || 700;
+  const fadeMs = () => parseFloat(getComputedStyle(root).getPropertyValue('--duration-theme')) || 1200;
   const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
   sync();
 
@@ -57,10 +57,13 @@
         window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
       };
       if (reduce.matches) return apply();
-      // Where the browser supports it, the whole page (swirl included) cross-fades as one picture,
-      // so nothing changes colour at its own pace. See ::view-transition in global.css.
+      // Where the browser supports it, the new theme sweeps over the whole page (swirl included)
+      // like nightfall or sunrise. See ::view-transition in global.css.
       if (document.startViewTransition) {
-        document.startViewTransition(apply);
+        root.dataset.themeDir = next === 'dark' ? 'night' : 'day';
+        document
+          .startViewTransition(apply)
+          .finished.finally(() => delete root.dataset.themeDir);
         return;
       }
       // Otherwise cross-fade the colours for a moment, then let components keep their own
