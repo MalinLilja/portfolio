@@ -56,7 +56,7 @@ const work = defineCollection({
         .array(z.enum(['Workflow mapping', 'Design systems', 'Product ownership', 'Adoption & onboarding']))
         .default([]),
       // Problem / design intent / outcome next to the cover art ("side") or in a row under it
-      glance: z.enum(['side', 'row']).default('row'),
+      glance: z.enum(['side', 'row']).default('side'),
       // Up to three pictures laid over the liquid background on the home page card (the first
       // one gets heroAlt); spots without a picture show an empty frame. `cardImages: []` gives
       // three empty frames. Left out, the card shows the hero picture.
