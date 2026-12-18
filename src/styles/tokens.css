@@ -91,6 +91,10 @@
   --text-48: clamp(2.125rem, 1.6rem + 2.2vw, 3rem);
   --text-48--line-height: 1;
   --text-48--letter-spacing: -0.05em;
+  /* Home hero title (Figma, Dec 18 2026: 96 px on two lines) */
+  --text-96: clamp(3rem, 1.5rem + 6vw, 6rem);
+  --text-96--line-height: 1.08;
+  --text-96--letter-spacing: -0.05em;
 
   /* Radius */
   --radius-sm: 8px;

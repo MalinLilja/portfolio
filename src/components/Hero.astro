@@ -1,7 +1,7 @@
 ---
 // Figma: "Landing page / Light" → Introduction, over "Background plane / Grainy lavender".
-// The swirl is the WebGL grain from the previous portfolio (src/lib/swirl.ts), only lightly
-// faded on the left (so it shows across the middle) and faded out at the top and bottom. "sketch" draws itself
+// The swirl is the WebGL grain from the previous portfolio (src/lib/swirl.ts). Figma (Dec 18 2026):
+// it covers the top 70% of the intro, strongly faded on the left, faded out at top and bottom. "sketch" draws itself
 // in when the page loads; "refinement" is Malin's lettering (Dark Reborn), outlined from Figma.
 import { Image } from 'astro:assets';
 import portraitBg from '../assets/site/portrait-bg.png';
@@ -11,11 +11,11 @@ import refinement from '../assets/site/refinement.svg?raw';
 
 <section class="relative isolate" aria-labelledby="hero-title">
   {/* Grainy swirl, full width behind the hero */}
-  <div class="grain-swirl absolute top-[-72px] bottom-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden" aria-hidden="true">
+  <div class="grain-swirl absolute top-0 bottom-[30%] left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden" aria-hidden="true">
     <div class="absolute inset-0 bg-[radial-gradient(80%_100%_at_65%_45%,var(--color-swirl-mid),transparent_75%)] opacity-70"></div>
     <canvas class="absolute inset-0 size-full opacity-[0.84]"></canvas>
     <div
-      class="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-canvas)_88%,transparent)_0%,color-mix(in_srgb,var(--color-canvas)_70%,transparent)_22%,color-mix(in_srgb,var(--color-canvas)_45%,transparent)_42%,color-mix(in_srgb,var(--color-canvas)_22%,transparent)_62%,color-mix(in_srgb,var(--color-canvas)_6%,transparent)_82%,transparent_100%)] max-md:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-canvas)_70%,transparent),color-mix(in_srgb,var(--color-canvas)_30%,transparent))]"
+      class="absolute inset-0 bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-canvas)_98%,transparent)_0%,color-mix(in_srgb,var(--color-canvas)_96%,transparent)_28%,color-mix(in_srgb,var(--color-canvas)_87%,transparent)_47%,color-mix(in_srgb,var(--color-canvas)_52%,transparent)_66%,color-mix(in_srgb,var(--color-canvas)_14%,transparent)_84%,color-mix(in_srgb,var(--color-canvas)_4%,transparent)_100%)] max-md:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-canvas)_70%,transparent),color-mix(in_srgb,var(--color-canvas)_30%,transparent))]"
     >
     </div>
     <div
@@ -28,13 +28,14 @@ import refinement from '../assets/site/refinement.svg?raw';
     <div class="flex items-center gap-4 py-14 max-sm:flex-col-reverse max-sm:items-start max-sm:gap-8 max-sm:py-10">
       <div class="flex min-w-0 flex-1 flex-col gap-4">
         <p class="label text-accent">Hey web-traveler! I’m Malin</p>
-        <h1 id="hero-title" class="font-display text-48 text-text">
-          From <span class="sketch-word font-sketch tracking-[-0.03em]">sketch</span> to <span
-            class="refinement inline-block h-[1em] align-[-0.16em] [&>svg]:h-full [&>svg]:w-auto"
+        <h1 id="hero-title" class="font-display text-96 text-text">
+          From <span class="sketch-word font-sketch tracking-[-0.03em]">sketch</span><br />
+          to <span
+            class="refinement ml-[0.08em] inline-block h-[0.78em] align-baseline [&>svg]:h-full [&>svg]:w-auto"
             set:html={refinement}
-          /><span class="sr-only">refinement</span>
+          /><span class="sr-only">Refinement</span>
         </h1>
-        <p class="max-w-[632px] text-14 text-muted">
+        <p class="mt-4 max-w-[632px] text-14 text-muted">
           I'm a product designer with 7+ years of experience who turns complicated messy workflows into clear, crafted
           products. Most recently I led design at one of Scandinavia's largest VFX studios.
         </p>
