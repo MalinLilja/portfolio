@@ -2,7 +2,7 @@
 // Figma: "Landing page / Light" → Introduction, over "Background plane / Grainy lavender".
 // The swirl is the WebGL grain from the previous portfolio (src/lib/swirl.ts). Figma (Dec 18 2026):
 // it covers the whole intro (extended down to the divider at Malin's request), strongly faded on
-// the left, faded out at top and bottom. "sketch" draws itself
+// the left, faded out at top and bottom. "sketch" draws itself (and boils on hover; "Refinement" sparkles on hover)
 // in when the page loads; "refinement" is Malin's lettering (Dark Reborn), outlined from Figma.
 import { Image } from 'astro:assets';
 import portraitBg from '../assets/site/portrait-bg.png';
@@ -25,16 +25,37 @@ import refinement from '../assets/site/refinement.svg?raw';
     </div>
   </div>
 
+  {/* Line boil for hovering "sketch": three slightly different wobbles, swapped in steps */}
+  <svg class="absolute size-0" aria-hidden="true" focusable="false">
+    <filter id="squiggle-1"><feTurbulence baseFrequency="0.02" numOctaves="2" seed="1" /><feDisplacementMap in="SourceGraphic" scale="2.5" /></filter>
+    <filter id="squiggle-2"><feTurbulence baseFrequency="0.02" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="3" /></filter>
+    <filter id="squiggle-3"><feTurbulence baseFrequency="0.02" numOctaves="2" seed="7" /><feDisplacementMap in="SourceGraphic" scale="2.5" /></filter>
+  </svg>
+
   <div class="container-home">
     <div class="flex items-center gap-4 py-14 max-sm:flex-col-reverse max-sm:items-start max-sm:gap-8 max-sm:py-10">
       <div class="flex min-w-0 flex-1 flex-col gap-4">
         <p class="label text-accent">Hey web-traveler! I’m Malin</p>
         <h1 id="hero-title" class="font-display text-96 text-text">
-          From <span class="sketch-word font-sketch tracking-[-0.03em]">sketch</span><br />
-          to <span
-            class="refinement ml-[0.08em] inline-block h-[0.78em] align-baseline [&>svg]:h-full [&>svg]:w-auto"
-            set:html={refinement}
-          /><span class="sr-only">Refinement</span>
+          From <span class="sketch-word font-sketch tracking-[-0.03em]"><span class="squiggle inline-block">sketch</span></span><br />
+          to <span class="refine relative ml-[0.08em] inline-block"
+            ><span
+              class="inline-block h-[0.78em] align-baseline [&>svg]:h-full [&>svg]:w-auto"
+              set:html={refinement}
+            />{
+              /* Sparkles for hover: positions in % of the word */
+              [
+                ['top-[-6%] left-[18%]', 'size-[0.16em]', '0ms'],
+                ['top-[22%] right-[-5%]', 'size-[0.12em]', '180ms'],
+                ['bottom-[4%] left-[52%]', 'size-[0.1em]', '360ms'],
+                ['top-[-12%] left-[78%]', 'size-[0.09em]', '540ms'],
+              ].map(([pos, size, delay]) => (
+                <svg class:list={['sparkle pointer-events-none absolute text-swirl-deep', pos, size]} style={`--delay:${delay}`} viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z" />
+                </svg>
+              ))
+            }</span
+          ><span class="sr-only">Refinement</span>
         </h1>
         <p class="mt-4 max-w-[632px] text-14 text-muted">
           I'm a product designer with 7+ years of experience who turns complicated messy workflows into clear, crafted
@@ -77,6 +98,35 @@ import refinement from '../assets/site/refinement.svg?raw';
         sketch-draw 1300ms cubic-bezier(0.45, 0.05, 0.35, 1) 350ms forwards,
         sketch-wobble 1300ms ease-in-out 350ms;
     }
+  }
+
+  /* Hover: "sketch" boils like a hand-drawn line, "Refinement" gets a few subtle sparkles.
+     Only with a real pointer and without reduced motion. */
+  .sparkle {
+    opacity: 0;
+    scale: 0;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .sketch-word:hover .squiggle {
+      animation: squiggle 360ms steps(1) infinite;
+    }
+
+    .refine:hover .sparkle {
+      animation: sparkle 1400ms ease-in-out var(--delay) infinite;
+    }
+  }
+
+  @keyframes squiggle {
+    0% { filter: url(#squiggle-1); }
+    33% { filter: url(#squiggle-2); }
+    66% { filter: url(#squiggle-3); }
+  }
+
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; scale: 0; rotate: 0deg; }
+    40% { opacity: 0.9; scale: 1; rotate: 45deg; }
+    70% { opacity: 0; scale: 0.4; rotate: 90deg; }
   }
 
   @keyframes sketch-draw {
