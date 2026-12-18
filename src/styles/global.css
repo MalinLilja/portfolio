@@ -133,21 +133,13 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
 /* Case study bodies, generated from Markdown */
 @layer components {
   .case-prose {
-    counter-reset: section 1;
-
     & > * + * {
       margin-top: --spacing(4);
     }
 
-    /* Each section opens with "02 / CASE STUDY" (01 is the overview above) */
+    /* Section headings, no "02 / CASE STUDY" eyebrow since Dec 18 2026 (tighter) */
     & h2 {
-      @apply mt-12 font-heading text-32 font-semibold scroll-mt-24;
-      counter-increment: section;
-
-      &::before {
-        @apply label mb-4 block tracking-[0.05em] text-accent;
-        content: counter(section, decimal-leading-zero) ' / CASE STUDY';
-      }
+      @apply mt-10 font-heading text-32 font-semibold scroll-mt-24;
     }
 
     & > h2:first-child {
@@ -155,7 +147,7 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
 
     & h3 {
-      @apply mt-8 text-23 font-semibold;
+      @apply mt-6 text-23 font-semibold;
     }
 
     & strong {
