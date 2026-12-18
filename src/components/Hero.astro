@@ -2,12 +2,12 @@
 // Figma: "Landing page / Light" → Introduction, over "Background plane / Grainy lavender".
 // The swirl is the WebGL grain from the previous portfolio (src/lib/swirl.ts). Figma (Dec 18 2026):
 // it covers the whole intro (extended down to the divider at Malin's request), strongly faded on
-// the left, faded out at top and bottom. "sketch" draws itself (and boils on hover; "Refinement" sparkles on hover)
-// in when the page loads; "refinement" is Malin's lettering (Dark Reborn), outlined from Figma.
+// the left, faded out at top and bottom. "sketch" draws itself (and boils on hover; "pixel pushing" sparkles on hover)
+// in when the page loads; "pixel pushing" is Malin's lettering (Dark Reborn, 88px in Figma), outlined from Figma; its descenders hang below the baseline.
 import { Image } from 'astro:assets';
 import portraitBg from '../assets/site/portrait-bg.png';
 import cutout from '../assets/site/malin-cutout.png';
-import refinement from '../assets/site/refinement.svg?raw';
+import pixelPushing from '../assets/site/pixel-pushing.svg?raw';
 ---
 
 <section class="relative isolate" aria-labelledby="hero-title">
@@ -40,8 +40,8 @@ import refinement from '../assets/site/refinement.svg?raw';
           <span class="hero-in inline-block [--in:220ms]">From <span class="sketch-word font-sketch tracking-[-0.03em]"><span class="squiggle inline-block">sketch</span></span></span><br />
           <span class="hero-in inline-block [--in:560ms]">to <span class="refine relative ml-[0.08em] inline-block"
             ><span
-              class="inline-block h-[0.78em] align-baseline [&>svg]:h-full [&>svg]:w-auto"
-              set:html={refinement}
+              class="inline-block h-[0.948em] align-[-0.183em] [&>svg]:h-full [&>svg]:w-auto"
+              set:html={pixelPushing}
             />{
               /* Sparkles for hover: positions in % of the word */
               [
@@ -56,7 +56,7 @@ import refinement from '../assets/site/refinement.svg?raw';
               ))
             }</span
             ></span
-          ><span class="sr-only">Refinement</span>
+          ><span class="sr-only">pixel pushing</span>
         </h1>
         <p class="hero-in mt-4 max-w-[632px] text-14 text-muted [--in:820ms]">
           I'm a product designer with 7+ years of experience who turns complicated messy workflows into clear, crafted
@@ -101,7 +101,7 @@ import refinement from '../assets/site/refinement.svg?raw';
     }
   }
 
-  /* Hover: "sketch" boils like a hand-drawn line, "Refinement" gets a few subtle sparkles.
+  /* Hover: "sketch" boils like a hand-drawn line, "pixel pushing" gets a few subtle sparkles.
      Only with a real pointer and without reduced motion. */
   .sparkle {
     opacity: 0;
@@ -109,7 +109,7 @@ import refinement from '../assets/site/refinement.svg?raw';
   }
 
   /* Entrance (Dec 18 2026): the swirl fades up, then each line rises out of a soft blur in
-     turn: eyebrow, "From sketch" (which draws itself in), "to Refinement", the lead text.
+     turn: eyebrow, "From sketch" (which draws itself in), "to pixel pushing", the lead text.
      The portrait settles in from slightly smaller. Ease-out quint, like the rest of the site. */
   @media (prefers-reduced-motion: no-preference) {
     :global(.js) .hero-in {
