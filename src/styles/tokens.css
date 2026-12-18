@@ -48,6 +48,18 @@
   /* Sunset/sunrise glow in the theme switch: Palette/Rose and the dark-mode plum (both themes) */
   --color-sunset-rose: #ebdde1;
   --color-sunset-plum: #4d3542;
+  /* Company colours behind each case cover and card, with a lighter tint for the logo on top
+     (Dec 18 2026, picked from the cover art of the current site; same in both themes) */
+  --color-brand-ilp: #6b1832;
+  --color-brand-ilp-logo: #8a3a52;
+  --color-brand-ziklo: #304d51;
+  --color-brand-ziklo-logo: #4f6d70;
+  --color-brand-smartopt: #326963;
+  --color-brand-smartopt-logo: #548a83;
+  --color-brand-qmatic: #a8d3e6;
+  --color-brand-qmatic-logo: #c9e5f1;
+  --color-brand-lansforsakringar: #61a6e1;
+  --color-brand-lansforsakringar-logo: #8cc0ec;
 
   /* Grainy swirl behind the hero (WebGL, from the previous portfolio's liquid hero).
      deep → mid → light is the colour ramp, shine is the highlight. */
