@@ -305,8 +305,20 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
   }
 
+  /* ILP's laptop floats with the same slow rhythm as the isometric covers */
+  .ilp-float {
+    animation: float 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+
+  @keyframes float {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .iso-card {
+    .iso-card,
+    .ilp-float {
       animation: none;
     }
   }
