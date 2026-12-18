@@ -17,8 +17,19 @@ interface Props {
 
 const { images, layout, label, slug, eager = true } = Astro.props;
 const n = images.length;
+// Each case gets its own pose and motion (Malin, Dec 18 2026), see .iso-card in global.css:
+// a = isometric, drifting down the right diagonal (Ziklo); b = mirrored isometric, drifting the
+// other way (SmartOpt); c = turned towards the viewer in perspective, floating up and down
+// (Qmatic); d = flat, fanned out like papers on a desk, swaying (Länsförsäkringar)
+const variant = ({ ziklo: 'a', smartopt: 'b', qmatic: 'c', lansforsakringar: 'd' } as Record<string, string>)[slug] ?? 'a';
+const tilts = ['-7deg', '5deg', '-2deg', '3deg'];
+const coverSpots: Record<string, string[]> = {
+  b: ['top-[-10%] right-[-14%] w-[84%]', 'top-[20%] right-[32%] w-[80%]', 'top-[50%] right-[-8%] w-[76%]'],
+  c: ['top-[6%] left-[-4%] w-[66%]', 'top-[26%] left-[40%] w-[66%]'],
+  d: ['top-[4%] left-[2%] w-[66%]', 'top-[22%] left-[30%] w-[66%]', 'top-[46%] left-[8%] w-[62%]'],
+};
 const spots = {
-  cover:
+  cover: coverSpots[variant] && n <= coverSpots[variant].length ? coverSpots[variant] :
     n === 4
       ? // Ziklo, after Figma's stage: board at the top, model view left, score right, wordmark below
         ['top-[-6%] left-[24%] w-[56%]', 'top-[20%] left-[-10%] w-[60%]', 'top-[34%] left-[52%] w-[54%]', 'top-[64%] left-[30%] w-[36%]']
@@ -43,11 +54,11 @@ const spots = {
 }[layout];
 ---
 
-<div class="absolute inset-0 isolate overflow-hidden bg-swirl-mid" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+<div class="absolute inset-0 isolate overflow-hidden bg-swirl-mid" data-iso={variant} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
   <LogoBackdrop slug={slug} layout={layout} />
   {
     images.map((img, i) => (
-      <div class:list={['iso-card absolute', spots[i]]} style={`--delay:${i * -4}s`}>
+      <div class:list={['iso-card absolute', spots[i]]} style={`--delay:${i * -4}s;--tilt:${tilts[i]}`}>
         <Image
           class="h-auto w-full rounded-md border-[3px] border-surface"
           src={img}

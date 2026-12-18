@@ -328,14 +328,53 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
   }
 
-  /* Case cover stack (CaseView, coverStack): screenshots on the same tilted plane as the
-     concept gallery, over the lilac grain, each drifting a little out of step */
+  /* Case cover stack (IsoStack): screenshots over the company logo, each drifting a little out
+     of step. Every case has its own pose and motion (data-iso, see IsoStack.astro). */
   .iso-card {
     animation: iso-drift 14s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
 
     & img {
       transform: rotateX(54.736deg) rotateZ(45deg);
       filter: drop-shadow(10px 14px 18px var(--color-shadow));
+    }
+  }
+  [data-iso='b'] .iso-card {
+    animation-name: iso-drift-mirrored;
+
+    & img {
+      transform: rotateX(54.736deg) rotateZ(-45deg);
+    }
+  }
+  [data-iso='c'] .iso-card {
+    animation: bob 9s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
+
+    & img {
+      transform: perspective(900px) rotateY(-30deg) rotateX(14deg) rotateZ(3deg);
+    }
+  }
+  [data-iso='d'] .iso-card {
+    rotate: var(--tilt, 0deg);
+    animation: sway 16s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
+
+    & img {
+      transform: none;
+    }
+  }
+
+  @keyframes iso-drift-mirrored {
+    50% {
+      translate: -20px 11.547px;
+    }
+  }
+  @keyframes bob {
+    50% {
+      translate: 0 -14px;
+    }
+  }
+  @keyframes sway {
+    50% {
+      rotate: calc(var(--tilt, 0deg) + 2.5deg);
+      translate: 6px -4px;
     }
   }
 
