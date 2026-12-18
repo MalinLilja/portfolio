@@ -7,7 +7,9 @@ import ThemeToggle from './ThemeToggle.astro';
 const profile = (await getEntry('site', 'profile'))!.data;
 const links = [
   { href: '/#work', label: 'Work' },
-  { href: '/about', label: 'About', overlay: true },
+  // About is hidden for now (Dec 18 2026). To bring it back, restore this line and rename
+  // src/pages/_about.astro to about.astro.
+  // { href: '/about', label: 'About', overlay: true },
   { href: '/resume', label: 'Resume', overlay: true },
 ];
 ---
