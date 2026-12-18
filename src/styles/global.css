@@ -243,7 +243,7 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
 
         & .figure {
           @apply absolute w-auto;
-          animation: iso-drift 24s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+          animation: iso-drift 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 
           & img {
             @apply aspect-auto size-full rounded-md border border-line bg-surface object-contain p-[1%];
@@ -258,7 +258,8 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
 
         /* Positions from the Figma stage, in Markdown order: sketch, crewing, forecast,
            people, a show's crew, all shows, bid summary */
-        & .figure:nth-child(1) { inset: -4% 64% 70% 20%; }
+        /* The sketch sits on top, as in Figma, so it isn't hidden behind the crewing view */
+        & .figure:nth-child(1) { inset: -17% 14% 81% 50%; z-index: 1; }
         & .figure:nth-child(2) { inset: -1.6% 50.6% 64.6% 0; }
         & .figure:nth-child(3) { inset: 8.3% -17.7% 50% 68.2%; }
         & .figure:nth-child(4) { inset: 28.2% 9.9% 30% 40.7%; }
@@ -274,9 +275,11 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
   }
 
+  /* A short, even drift along the plane's diagonal (30° on screen), so the stage feels alive
+     without the pictures wandering */
   @keyframes iso-drift {
     50% {
-      translate: 50px 28.868px;
+      translate: 20px 11.547px;
     }
   }
 
