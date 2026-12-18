@@ -65,23 +65,39 @@ const side = d.glance === 'side';
     </dl>
 
     <div class:list={['flex gap-6', side ? 'max-lg:flex-col lg:items-stretch' : 'flex-col']}>
-      {/* Cover art with the product screenshot on top */}
+      {/* Cover art with the product screenshot (or the case's video) on top */}
       <div
         class:list={[
           'relative flex min-w-0 flex-1 items-center justify-center overflow-hidden rounded-lg p-[clamp(16px,5%,48px)]',
           side ? 'min-h-[clamp(260px,40vw,480px)]' : 'min-h-[clamp(220px,32vw,350px)]',
         ]}
       >
-        {d.cover && <Image class="absolute inset-0 size-full object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
-        <Image
-          class="relative h-auto max-h-[296px] w-auto max-w-full rounded-sm border border-line object-contain shadow-[0_10px_24px_0_var(--color-shadow)] lg:max-w-[523px]"
-          src={shot}
-          alt={shotAlt}
-          widths={[520, 1046]}
-          sizes="(min-width: 720px) 523px, 90vw"
-          loading="eager"
-          data-zoomable
-        />
+        {d.cover && <Image class="absolute inset-0 size-full! max-w-none object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
+        {
+          d.heroVideo && !d.coverShot ? (
+            /* The approved crewing pilot recording (names blurred, address bar cropped) */
+            <video
+              class="relative h-auto max-h-[360px] w-full max-w-full rounded-sm border border-line bg-surface object-contain shadow-[0_10px_24px_0_var(--color-shadow)] lg:max-w-[640px]"
+              src={d.heroVideo.src}
+              poster={d.heroVideo.poster}
+              controls
+              muted
+              playsinline
+              preload="metadata"
+              aria-label={d.heroVideo.label}
+            />
+          ) : (
+            <Image
+              class="relative h-auto max-h-[296px] w-auto max-w-full rounded-sm border border-line object-contain shadow-[0_10px_24px_0_var(--color-shadow)] lg:max-w-[523px]"
+              src={shot}
+              alt={shotAlt}
+              widths={[520, 1046]}
+              sizes="(min-width: 720px) 523px, 90vw"
+              loading="eager"
+              data-zoomable
+            />
+          )
+        }
       </div>
 
       {/* Problem, design intent and outcome */}
