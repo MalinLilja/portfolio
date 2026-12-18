@@ -40,7 +40,7 @@
   const root = document.documentElement;
   const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
   let fadeTimer = 0;
-  const fadeMs = () => parseFloat(getComputedStyle(root).getPropertyValue('--duration-theme')) || 240;
+  const fadeMs = () => parseFloat(getComputedStyle(root).getPropertyValue('--duration-theme')) || 600;
   const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
   sync();
 
