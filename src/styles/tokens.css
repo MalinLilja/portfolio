@@ -118,8 +118,6 @@
 :root {
   --duration-press: 140ms; /* buttons and cards scaling down on press */
   --duration-swap: 180ms; /* overlay content swapping to the next case */
-  --duration-filter-in: 260ms; /* cards returning when a filter changes */
-  --duration-filter-out: 140ms; /* cards leaving */
   --duration-theme: 1200ms; /* nightfall / sunrise sweep on a theme switch */
   --duration-sheet-in: 420ms; /* the overlay sheet rising */
   --duration-sheet-out: 200ms; /* and dropping away */
