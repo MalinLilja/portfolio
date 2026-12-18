@@ -57,11 +57,11 @@
         window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
       };
       if (reduce.matches) return apply();
-      // Where the browser supports it, the new theme sweeps over the whole page (swirl included)
-      // like nightfall or sunrise. See ::view-transition in global.css.
+      // Where the browser supports it, the new theme rises or sets over the whole page (swirl included)
+      // as a circle from the bottom centre, like the sun. See ::view-transition in global.css.
       if (document.startViewTransition) {
         root.dataset.themeDir = next === 'dark' ? 'night' : 'day';
-        // The rose sunset glow only exists in the new state, so it rides over the sweep
+        // The rose glow only exists in the new state, so it rides the edge of the sun
         const band = document.createElement('div');
         band.className = 'sunset-band';
         band.setAttribute('aria-hidden', 'true');
