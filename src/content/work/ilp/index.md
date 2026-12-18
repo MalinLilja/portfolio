@@ -81,7 +81,7 @@ The most visible pain was in crewing and finances, and that's where management w
 
 I pitched it to our product manager, and we cut it down to an MVP together. **What we gave up:** an early win for management. **What we got:** a foundation the rest could build on, plus real users a few months after the team was finalized.
 
-![A focused part of the service blueprint in four lanes: bidding, planning, crewing and people. Updating the bid leads to planning the project needs, drafting a core team, drafting a crew and suggesting a crew. Skill mapping, in the people lane, feeds drafting a crew. Skill mapping, drafting a crew and suggesting a crew are highlighted as what to build first.](./blueprint-focus.svg "From the blueprint: what to build first") ![Presentation slides about the MVP's skill mapping, showing a table of artists with seniority, disciplines and skills.](./skill-mapping.webp "Skill mapping: assigning seniority, discipline and skills")
+![A focused part of the service blueprint in four lanes: bidding, planning, crewing and people. Updating the bid leads to planning the project needs, drafting a core team, drafting a crew and suggesting a crew. Skill mapping, in the people lane, feeds drafting a crew. Skill mapping, drafting a crew and suggesting a crew are highlighted as what to build first.](./blueprint-focus-light.png "From the blueprint: what to build first") ![Presentation slides about the MVP's skill mapping, showing a table of artists with seniority, disciplines and skills.](./skill-mapping.webp "Skill mapping: assigning seniority, discipline and skills")
 
 ### Adoption first, polish later
 
@@ -89,7 +89,7 @@ Inspired by Google's HEART framework, we made adoption the only goal at first. T
 
 When we moved on to crewing, the users were more critical and the stakes were higher. So I widened the goals to retention, happiness and task success too. **What we gave up:** polish and satisfaction scores in the first module, on purpose.
 
-![The HEART goals as a table, for skill mapping and crewing. Adoption, the first goal, is highlighted: talent managers use the tool instead of Google Sheets; for crewing, they choose the tool over Miro for planning key skills. Retention for skill mapping: use spreads among them, and the quarterly assessment moves over to the tool; for crewing, they keep using it after the pilot. Crewing also has happiness: the tone in our regular feedback sessions; and task success: fewer clicks and manual inputs, and less time to prepare the plan. Engagement has no goal.](./heart-goals.svg "The HEART goals, with adoption first")
+![The HEART goals as a table, for skill mapping and crewing. Adoption, the first goal, is highlighted: talent managers use the tool instead of Google Sheets; for crewing, they choose the tool over Miro for planning key skills. Retention for skill mapping: use spreads among them, and the quarterly assessment moves over to the tool; for crewing, they keep using it after the pilot. Crewing also has happiness: the tone in our regular feedback sessions; and task success: fewer clicks and manual inputs, and less time to prepare the plan. Engagement has no goal.](./heart-goals-light.png "The HEART goals, with adoption first")
 
 ### Continuous improvements
 

@@ -9,6 +9,7 @@
 //   ![Alt text](./image.jpg "Caption")
 //   ![Before](./a.jpg "Before") ![After](./b.jpg "After")
 // After a <!-- carousel: Label --> line, the pictures become a carousel instead.
+// Pictures named *-light.png with a *-dark.png twin switch with the light/dark theme.
 
 import { gapRanges, tidy } from './gaps.mjs';
 
@@ -94,8 +95,17 @@ function cleanTopLevel(node, ctx) {
   else if (!same(cleaned, node)) ctx.replaceNode(node, cleaned);
 }
 
+// A picture named *-light.(png|webp|jpg) that has a *-dark twin follows the site theme: both
+// go in the figure and CSS shows the one that matches (.theme-light / .theme-dark in global.css).
+const THEMED = /-light\.(png|webp|jpe?g)$/;
+
 function toFigure(img) {
-  const children = [{ type: 'image', url: img.url, alt: img.alt ?? '' }];
+  const children = THEMED.test(img.url)
+    ? [
+        { type: 'image', url: img.url, alt: img.alt ?? '', data: { hProperties: { className: ['theme-light'] } } },
+        { type: 'image', url: img.url.replace(THEMED, '-dark.$1'), alt: img.alt ?? '', data: { hProperties: { className: ['theme-dark'] } } },
+      ]
+    : [{ type: 'image', url: img.url, alt: img.alt ?? '' }];
   if (img.title) {
     children.push({ type: 'paragraph', data: { hName: 'figcaption' }, children: [{ type: 'text', value: img.title }] });
   }

@@ -209,6 +209,15 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
   }
 
+  /* Diagrams exported in both themes (markdown-plugins.mjs): show the one for the current theme */
+  .case-prose .figure img.theme-dark,
+  [data-theme='dark'] .case-prose .figure img.theme-light {
+    display: none;
+  }
+  [data-theme='dark'] .case-prose .figure img.theme-dark {
+    display: block;
+  }
+
   /* Concept gallery: a Markdown carousel becomes a sideways strip on small screens and,
      from md up, the isometric stage from the Figma frame "Concept explorations · Isometric
      motion": the pictures lie on a tilted plane and drift slowly back and forth. */
