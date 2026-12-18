@@ -4,8 +4,6 @@ client: Länsförsäkringar
 order: 4
 # Portfolio 2.0 (from the Figma design)
 cover: ../../../assets/covers/lansforsakringar.jpg
-# Home card: the main picture for now (Malin, Dec 18 2026), until Figma has its own
-cardCover: ./mina-sidor.jpg
 coverStack: [./mina-sidor.jpg, ./processing-overview.jpg, ./new-feature-dialog.jpg]
 cardText: Tailored workflows made internal processes more consistent and compliance documentation easier for staff.
 cardTags: [Workflow mapping, Product ownership, Adoption & onboarding]

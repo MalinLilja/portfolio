@@ -1,0 +1,45 @@
+---
+// Up to 3 screenshots lying on a tilted (isometric) plane over the lilac grain, each drifting
+// a little out of step (.iso-card in global.css). Used for the case cover (layout "cover") and
+// the home page card (layout "card", a wide, short strip), like Ziklo's pictures from Figma.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  images: ImageMetadata[];
+  layout: 'cover' | 'card';
+  label?: string;
+  eager?: boolean;
+}
+
+const { images, layout, label, eager = true } = Astro.props;
+const spots = {
+  cover: ['top-[6%] left-[2%] w-[56%]', 'top-[30%] left-[46%] w-[52%]', 'top-[62%] left-[10%] w-[48%]'],
+  // Phones: bigger screens, the third mostly off the right edge
+  card:
+    images.length === 2
+      ? ['top-[-24%] left-[-6%] w-[64%] md:top-[-14%] md:left-[6%] md:w-[42%]', 'top-[6%] left-[46%] w-[64%] md:top-[4%] md:left-[50%] md:w-[42%]']
+      : [
+          'top-[-30%] left-[-14%] w-[62%] md:top-[-18%] md:left-[-2%] md:w-[38%]',
+          'top-[8%] left-[34%] w-[62%] md:top-[8%] md:left-[33%] md:w-[36%]',
+          'top-[-44%] left-[80%] w-[62%] md:top-[-30%] md:left-[66%] md:w-[36%]',
+        ],
+}[layout];
+---
+
+<div class="grain absolute inset-0 overflow-hidden bg-swirl-mid" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {
+    images.map((img, i) => (
+      <div class:list={['iso-card absolute', spots[i]]} style={`--delay:${i * -4}s`}>
+        <Image
+          class="h-auto w-full rounded-md border-[3px] border-surface"
+          src={img}
+          alt=""
+          widths={[480, 960]}
+          sizes={layout === 'cover' ? '(min-width: 1080px) 480px, 70vw' : '(min-width: 920px) 320px, 40vw'}
+          loading={eager ? 'eager' : 'lazy'}
+        />
+      </div>
+    ))
+  }
+</div>

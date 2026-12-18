@@ -4,8 +4,6 @@ client: SmartOpt
 order: 2
 # Portfolio 2.0 (from the Figma design)
 cover: ../../../assets/covers/smartopt.jpg
-# Home card: the main picture for now (Malin, Dec 18 2026), until Figma has its own
-cardCover: ./planned-voyages.jpg
 coverStack: [./planned-voyages.jpg, ./design-system.jpg, ./roadmap.jpg]
 cardText: An expert fuel and speed calculation turned into a product, from pre-study to launch.
 cardTags: [Workflow mapping, Design systems, Product ownership]
