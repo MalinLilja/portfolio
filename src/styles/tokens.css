@@ -43,6 +43,8 @@
 
   /* Figma Color/Rose: dividers in the case meta row, HEART table rows */
   --color-rose: #ebdde1;
+  /* Hover sparkles on "Refinement": lavender by day, Palette/Rose at night */
+  --color-sparkle: #7b6fdc;
 
   /* Grainy swirl behind the hero (WebGL, from the previous portfolio's liquid hero).
      deep → mid → light is the colour ramp, shine is the highlight. */
@@ -149,6 +151,7 @@
   --color-shadow: rgb(0 0 0 / 0.5);
   --color-scrim: rgb(8 10 16 / 0.6);
   --color-rose: #4d3542;
+  --color-sparkle: #ebdde1;
   --color-swirl-deep: #26214a;
   --color-swirl-mid: #4b4596;
   --color-swirl-light: #8f88dc;

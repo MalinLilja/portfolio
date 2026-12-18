@@ -50,7 +50,7 @@ import refinement from '../assets/site/refinement.svg?raw';
                 ['bottom-[4%] left-[52%]', 'size-[0.1em]', '360ms'],
                 ['top-[-12%] left-[78%]', 'size-[0.09em]', '540ms'],
               ].map(([pos, size, delay]) => (
-                <svg class:list={['sparkle pointer-events-none absolute text-swirl-deep', pos, size]} style={`--delay:${delay}`} viewBox="0 0 24 24" aria-hidden="true">
+                <svg class:list={['sparkle pointer-events-none absolute text-sparkle', pos, size]} style={`--delay:${delay}`} viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z" />
                 </svg>
               ))
