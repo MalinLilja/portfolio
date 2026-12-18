@@ -4,8 +4,10 @@ client: Ziklo
 order: 1
 # Portfolio 2.0 (from the Figma design)
 cover: ../../../assets/covers/ziklo.jpg
+cardCover: ./ziklo-card-cover.webp
+coverArt: ./ziklo-cover-stage.webp
 coverShot: ./project-board.jpg
-coverShotAlt: Ziklo RVE's project board, with car models in columns for residual value analysis, the council and decision, and activation.
+coverShotAlt: Ziklo RVE screens laid out at an angle - the project board, a car model with its versions, a score breakdown with a 52% residual value suggestion - and the Ziklo wordmark.
 cardText: A valuation workflow and scorecard rebuilt around how car-finance analysts actually work.
 cardTags: [Workflow mapping, Adoption & onboarding]
 filters: [Workflow mapping, Adoption & onboarding]

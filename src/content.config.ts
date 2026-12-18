@@ -35,6 +35,11 @@ const work = defineCollection({
       cover: image().optional(),
       // A different picture on the home page card only (ILP: the approved banner)
       cardCover: image().optional(),
+      // A finished picture that fills the cover box at the top of the case, instead of
+      // cover art + screenshot (Ziklo: Figma's isometric stage, Dec 18 2026). Alt: coverShotAlt.
+      coverArt: image().optional(),
+      // A small badge on the home page card's picture (ILP: "recommended case study")
+      cardBadge: z.string().optional(),
       // The screenshot laid over the cover art at the top of the case
       coverShot: image().optional(),
       coverShotAlt: z.string().optional(),

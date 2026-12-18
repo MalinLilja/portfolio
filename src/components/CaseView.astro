@@ -79,9 +79,10 @@ const side = d.glance === 'side';
           side ? 'min-h-[clamp(260px,40vw,480px)]' : 'min-h-[clamp(220px,32vw,350px)]',
         ]}
       >
-        {d.cover && !grainy && <Image class="absolute inset-0 size-full! max-w-none object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
+        {d.coverArt && <Image class="absolute inset-0 size-full! max-w-none object-cover" src={d.coverArt} alt={d.coverShotAlt ?? ''} widths={[664, 1328]} sizes="(min-width: 1080px) 664px, 100vw" loading="eager" />}
+        {d.cover && !grainy && !d.coverArt && <Image class="absolute inset-0 size-full! max-w-none object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
         {
-          d.heroVideo && !d.coverShot ? (
+          d.coverArt ? null : d.heroVideo && !d.coverShot ? (
             /* The approved crewing pilot recording (names blurred, address bar cropped) */
             /* In the laptop from Figma's case cover; whole laptop fits inside the box (Malin, Dec 18 2026); the screen is 72.9% × 85.8% of the drawing */
             <figure class="flex w-full flex-col items-center gap-3">

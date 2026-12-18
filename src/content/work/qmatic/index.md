@@ -4,6 +4,8 @@ client: Qmatic
 order: 3
 # Portfolio 2.0 (from the Figma design)
 cover: ../../../assets/covers/qmatic.jpg
+# Home card: the main picture for now (Malin, Dec 18 2026), until Figma has its own
+cardCover: ./staff-view.jpg
 cardText: Accessible white-label booking and configurable staff tools, supported by a shared design system.
 cardTags: [Design systems, Accessibility]
 filters: [Design systems]
