@@ -40,6 +40,11 @@ const cases = (await getCollection('work')).sort((a, b) => a.data.order - b.data
                       loading={i < 2 ? 'eager' : 'lazy'}
                     />
                     )}
+                  {d.cardFloat && (
+                    <div class="ilp-float pointer-events-none absolute top-[11.75%] left-[42.4%] w-[63.6%]">
+                      <Image class="h-auto w-full transition-transform duration-400 ease-out group-hover:scale-[1.03]" src={d.cardFloat} alt="" widths={[520, 1024]} sizes="(min-width: 920px) 512px, 64vw" loading={i < 2 ? 'eager' : 'lazy'} />
+                    </div>
+                  )}
                   {d.cardBadge && (
                     /* Figma "Badge" on the ILP card: accent pill with a filled star */
                     <span class="absolute bottom-3 left-3 flex items-center gap-2 rounded-md bg-accent px-4 py-1.5 text-13 font-medium text-on-accent">

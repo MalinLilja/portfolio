@@ -378,14 +378,16 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
   }
 
-  /* ILP's laptop floats with the same slow rhythm as the isometric covers */
+  /* ILP's laptop floats (case cover and home card): a clear, slow rise and fall with a hint of
+     tilt, its shadow easing as it lifts (Malin, Dec 18 2026) */
   .ilp-float {
-    animation: float 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    animation: float 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
   }
 
   @keyframes float {
     50% {
-      translate: 0 -8px;
+      translate: 0 -16px;
+      rotate: -0.6deg;
     }
   }
 

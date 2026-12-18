@@ -6,7 +6,9 @@ client: ILP VFX
 order: 0
 # Portfolio 2.0 (from the Figma design)
 cover: ../../../assets/covers/ilp.jpg
-cardCover: ./ilp-card-cover.webp
+cardCover: ./ilp-banner.webp
+# The laptop from Figma's card, floating over the banner
+cardFloat: ./ilp-card-laptop.webp
 cardBadge: recommended case study
 pageTitle: Resource planning platform for VFX production
 cardText: A modular planning platform for studio teams, starting with skill mapping and growing into crewing and bid comparison.
