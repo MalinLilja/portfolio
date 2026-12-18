@@ -29,7 +29,8 @@ const glance = [
 ].filter((g) => g.text);
 // ILP (Dec 18 2026): the cover is a flat lavender with the hero's grain (no swirl), and the
 // pilot video plays in a laptop that fits inside the box
-const grainy = d.accent === 'ilp';
+const stack = d.coverStack ?? [];
+const grainy = d.accent === 'ilp' || stack.length > 0;
 const shot = d.coverShot ?? d.hero;
 const shotAlt = d.coverShot ? (d.coverShotAlt ?? '') : d.heroAlt;
 const side = d.glance === 'side';
@@ -81,9 +82,20 @@ const side = d.glance === 'side';
       >
         {/* Ziklo's isometric stage drifts slowly along the grid, like the ILP concepts */}
         {d.coverArt && <Image class="absolute inset-0 size-full! max-w-none scale-[1.08] object-cover motion-safe:animate-[iso-drift_14s_cubic-bezier(0.45,0,0.55,1)_infinite]" src={d.coverArt} alt={d.coverShotAlt ?? ''} widths={[664, 1328]} sizes="(min-width: 1080px) 664px, 100vw" loading="eager" />}
+        {
+          stack.length > 0 && (
+            <div class="absolute inset-0" role="img" aria-label={d.coverShotAlt ?? d.heroAlt}>
+              {stack.map((img, i) => (
+                <div class:list={['iso-card absolute', ['top-[6%] left-[2%] w-[56%]', 'top-[30%] left-[46%] w-[52%]', 'top-[62%] left-[10%] w-[48%]'][i]]} style={`--delay:${i * -4}s`}>
+                  <Image class="h-auto w-full rounded-md border-[3px] border-surface" src={img} alt="" widths={[480, 960]} sizes="(min-width: 1080px) 480px, 70vw" loading="eager" />
+                </div>
+              ))}
+            </div>
+          )
+        }
         {d.cover && !grainy && !d.coverArt && <Image class="absolute inset-0 size-full! max-w-none object-cover" src={d.cover} alt="" widths={[640, 1008, 2016]} sizes="(min-width: 1120px) 1008px, 100vw" loading="eager" />}
         {
-          d.coverArt ? null : d.heroVideo && !d.coverShot ? (
+          d.coverArt || stack.length ? null : d.heroVideo && !d.coverShot ? (
             /* The approved crewing pilot recording (names blurred, address bar cropped) */
             /* In the laptop from Figma's case cover; whole laptop fits inside the box (Malin, Dec 18 2026); the screen is 72.9% × 85.8% of the drawing */
             <figure class="flex w-full flex-col items-center gap-3">

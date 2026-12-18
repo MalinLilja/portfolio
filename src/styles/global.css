@@ -294,6 +294,23 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
   }
 
+  /* Case cover stack (CaseView, coverStack): screenshots on the same tilted plane as the
+     concept gallery, over the lilac grain, each drifting a little out of step */
+  .iso-card {
+    animation: iso-drift 14s cubic-bezier(0.45, 0, 0.55, 1) var(--delay, 0s) infinite;
+
+    & img {
+      transform: rotateX(54.736deg) rotateZ(45deg);
+      filter: drop-shadow(10px 14px 18px var(--color-shadow));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .iso-card {
+      animation: none;
+    }
+  }
+
   /* A short, even drift along the plane's diagonal (30° on screen), so the stage feels alive
      without the pictures wandering */
   @keyframes iso-drift {
