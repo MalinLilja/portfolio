@@ -9,7 +9,7 @@ cover: ../../../assets/covers/ilp.jpg
 cardCover: ./ilp-banner.webp
 pageTitle: Resource planning platform for VFX production
 cardText: A modular planning platform for studio teams, starting with skill mapping and growing into crewing and bid comparison.
-cardTags: [Service blueprinting, shadcn-based design system, usability testing, adoption-first rollout]
+cardTags: [Service blueprinting, IA, 0→1, shadcn-based design system, usability testing, adoption-first rollout]
 filters: [Workflow mapping, Design systems, Adoption & onboarding]
 glance: side
 accent: ilp
