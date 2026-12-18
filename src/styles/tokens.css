@@ -41,6 +41,9 @@
   /* Backdrop behind overlays */
   --color-scrim: rgb(23 28 41 / 0.45);
 
+  /* Figma Color/Rose: dividers in the case meta row, HEART table rows */
+  --color-rose: #ebdde1;
+
   /* Grainy swirl behind the hero (WebGL, from the previous portfolio's liquid hero).
      deep → mid → light is the colour ramp, shine is the highlight. */
   --color-swirl-deep: #7b6fdc;
@@ -145,6 +148,7 @@
   --color-focus: #b8b8ff;
   --color-shadow: rgb(0 0 0 / 0.5);
   --color-scrim: rgb(8 10 16 / 0.6);
+  --color-rose: #4d3542;
   --color-swirl-deep: #26214a;
   --color-swirl-mid: #4b4596;
   --color-swirl-light: #8f88dc;

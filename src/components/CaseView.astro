@@ -49,20 +49,21 @@ const side = d.glance === 'side';
       {d.tldr.brief && <p class="text-18 text-muted">{hideGaps(d.tldr.brief)}</p>}
     </div>
 
-    <dl class="grid gap-3 rounded-lg border border-line bg-surface p-4 sm:grid-cols-4">
+    {/* Figma "Project details" (Dec 18 2026): open row, mono values, rose dividers between columns */}
+    <dl class="grid gap-3 p-4 sm:grid-cols-[1fr_1fr_2fr]">
       <div class="flex flex-col gap-3">
         <dt class="label text-accent">TIME</dt>
-        <dd class="text-13 font-medium">{timeline}</dd>
+        <dd class="label text-text">{timeline}</dd>
       </div>
-      <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-3 border-rose max-sm:border-t max-sm:pt-3 sm:border-l sm:pl-3">
         <dt class="label text-accent">ROLE</dt>
-        <dd class="text-14">{hideGaps(d.tldr.role)}</dd>
+        <dd class="label text-text">{hideGaps(d.tldr.role)}</dd>
       </div>
       {
         d.tldr.team && (
-          <div class="flex flex-col gap-3 sm:col-span-2">
+          <div class="flex flex-col gap-3 border-rose max-sm:border-t max-sm:pt-3 sm:border-l sm:pl-3">
             <dt class="label text-accent">TEAM</dt>
-            <dd class="text-14">{hideGaps(d.tldr.team)}</dd>
+            <dd class="label text-text">{hideGaps(d.tldr.team)}</dd>
           </div>
         )
       }
