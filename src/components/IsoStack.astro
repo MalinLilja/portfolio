@@ -35,27 +35,34 @@ const spots = {
         ['top-[-6%] left-[24%] w-[56%]', 'top-[20%] left-[-10%] w-[60%]', 'top-[34%] left-[52%] w-[54%]', 'top-[64%] left-[30%] w-[36%]']
       : // Big, filling most of the box and bleeding off its edges (Malin, Dec 18 2026)
         ['top-[-10%] left-[-14%] w-[84%]', 'top-[20%] left-[32%] w-[80%]', 'top-[50%] left-[-8%] w-[76%]'],
-  // Phones: bigger screens, the last ones mostly off the right edge
-  card:
-    n === 2
-      ? ['top-[-24%] left-[-6%] w-[64%] md:top-[-14%] md:left-[6%] md:w-[42%]', 'top-[6%] left-[46%] w-[64%] md:top-[4%] md:left-[50%] md:w-[42%]']
-      : n === 4
-        ? [
-            'top-[-30%] left-[-14%] w-[58%] md:top-[-34%] md:left-[-4%] md:w-[32%]',
-            'top-[8%] left-[30%] w-[58%] md:top-[4%] md:left-[22%] md:w-[32%]',
-            'top-[-44%] left-[74%] w-[58%] md:top-[-26%] md:left-[52%] md:w-[30%]',
-            'top-[40%] left-[90%] w-[40%] md:top-[2%] md:left-[80%] md:w-[20%]',
-          ]
-        : [
-            'top-[-30%] left-[-14%] w-[62%] md:top-[-18%] md:left-[-2%] md:w-[38%]',
-            'top-[8%] left-[34%] w-[62%] md:top-[8%] md:left-[33%] md:w-[36%]',
-            'top-[-44%] left-[80%] w-[62%] md:top-[-30%] md:left-[66%] md:w-[36%]',
-          ],
+  // Home cards: the logo on one side, the screens composed on the other, resting still until
+  // the card is hovered (Malin, Dec 18 2026). Phones get bigger screens.
+  card: {
+    a: [
+      'top-[-20%] left-[40%] w-[42%] md:top-[-16%] md:left-[40%] md:w-[26%]',
+      'top-[14%] left-[62%] w-[42%] md:top-[10%] md:left-[56%] md:w-[26%]',
+      'top-[48%] left-[84%] w-[42%] md:top-[36%] md:left-[72%] md:w-[26%]',
+    ],
+    b: [
+      'top-[-20%] right-[40%] w-[42%] md:top-[-16%] md:right-[40%] md:w-[26%]',
+      'top-[14%] right-[62%] w-[42%] md:top-[10%] md:right-[56%] md:w-[26%]',
+      'top-[48%] right-[84%] w-[42%] md:top-[36%] md:right-[72%] md:w-[26%]',
+    ],
+    c: [
+      'top-[-6%] left-[34%] w-[42%] md:top-[-14%] md:left-[44%] md:w-[26%]',
+      'top-[22%] left-[66%] w-[42%] md:top-[4%] md:left-[70%] md:w-[26%]',
+    ],
+    d: [
+      'top-[8%] left-[36%] w-[42%] md:top-[10%] md:left-[44%] md:w-[24%]',
+      'top-[26%] left-[58%] w-[42%] md:top-[22%] md:left-[60%] md:w-[24%]',
+      'top-[44%] left-[80%] w-[42%] md:top-[34%] md:left-[76%] md:w-[24%]',
+    ],
+  }[variant] ?? [],
 }[layout];
 ---
 
 <div class="absolute inset-0 isolate overflow-hidden bg-swirl-mid" data-iso={variant} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
-  <LogoBackdrop slug={slug} layout={layout} />
+  <LogoBackdrop slug={slug} layout={layout} side={variant === 'b' ? 'right' : 'left'} />
   {
     images.map((img, i) => (
       <div class:list={['iso-card absolute', spots[i]]} style={`--delay:${i * -4}s;--tilt:${tilts[i]}`}>

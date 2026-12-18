@@ -361,6 +361,14 @@ html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
     }
   }
 
+  /* Home cards rest still and only move while hovered or focused (Malin, Dec 18 2026) */
+  .work-item :is(.iso-card, .ilp-float) {
+    animation-play-state: paused;
+  }
+  .work-item a:is(:hover, :focus-visible) :is(.iso-card, .ilp-float) {
+    animation-play-state: running;
+  }
+
   @keyframes iso-drift-mirrored {
     50% {
       translate: -20px 11.547px;

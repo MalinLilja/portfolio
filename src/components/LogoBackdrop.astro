@@ -5,9 +5,12 @@
 interface Props {
   slug: string;
   layout: 'cover' | 'card';
+  /** Home cards: which side the logo sits on, opposite the screens */
+  side?: 'left' | 'right';
 }
 
-const { slug, layout } = Astro.props;
+const { slug, layout, side = 'left' } = Astro.props;
+const place = layout === 'card' ? (side === 'right' ? 'right' : 'left') : 'center';
 const logos = import.meta.glob<string>('../assets/logos/*.svg', { query: '?url', import: 'default', eager: true });
 const url = logos[`../assets/logos/${slug}.svg`];
 // The company's colour behind, a lighter tint of it for the logo (tokens.css, Color/Brand/*)
@@ -26,10 +29,12 @@ const [bg, logo] = colours[slug] ?? ['bg-swirl-mid', 'bg-swirl-light'];
     url && (
       <div
         class:list={[
-          'absolute inset-[6%]', logo,
-          layout === 'card' && 'inset-x-[8%] inset-y-[14%]',
+          'absolute', logo,
+          layout === 'cover' && 'inset-[6%]',
+          layout === 'card' && side === 'left' && 'inset-y-[26%] left-[5%] right-[60%]',
+          layout === 'card' && side === 'right' && 'inset-y-[26%] right-[5%] left-[60%]',
         ]}
-        style={`mask:url("${url}") center / contain no-repeat;-webkit-mask:url("${url}") center / contain no-repeat`}
+        style={`mask:url("${url}") ${place} / contain no-repeat;-webkit-mask:url("${url}") ${place} / contain no-repeat`}
       />
     )
   }
