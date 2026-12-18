@@ -138,6 +138,51 @@ html[data-theme-dir='day']::view-transition-new(root) {
   to { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
 }
 
+/* A rose glow rides the edge between day and night, like a sunset (ThemeToggle adds the band
+   for the length of the switch). Rose leads, plum follows into the night; reversed at sunrise.
+   It moves with the mask's soft edge: from just above the screen to just below it, or back. */
+.sunset-band {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  height: 60vh;
+  pointer-events: none;
+  view-transition-name: sunset;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--color-sunset-plum) 55%, transparent) 38%,
+    color-mix(in srgb, var(--color-sunset-rose) 85%, transparent) 62%,
+    transparent
+  );
+}
+html[data-theme-dir='day'] .sunset-band {
+  background: linear-gradient(
+    to top,
+    transparent,
+    color-mix(in srgb, var(--color-sunset-plum) 35%, transparent) 38%,
+    color-mix(in srgb, var(--color-sunset-rose) 85%, transparent) 62%,
+    transparent
+  );
+}
+::view-transition-group(sunset) {
+  animation: none;
+}
+html[data-theme-dir='night']::view-transition-new(sunset) {
+  animation: sunset-fall var(--duration-theme) var(--ease-in-out) both;
+}
+html[data-theme-dir='day']::view-transition-new(sunset) {
+  animation: sunset-rise var(--duration-theme) var(--ease-in-out) both;
+}
+@keyframes sunset-fall {
+  from { translate: 0 -55vh; }
+  to { translate: 0 95vh; }
+}
+@keyframes sunset-rise {
+  from { translate: 0 95vh; }
+  to { translate: 0 -55vh; }
+}
+
 html.theme-fade,
 html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
   transition:

@@ -45,6 +45,9 @@
   --color-rose: #ebdde1;
   /* Hover sparkles on "Refinement": lavender by day, Palette/Rose at night */
   --color-sparkle: #7b6fdc;
+  /* Sunset/sunrise glow in the theme switch: Palette/Rose and the dark-mode plum (both themes) */
+  --color-sunset-rose: #ebdde1;
+  --color-sunset-plum: #4d3542;
 
   /* Grainy swirl behind the hero (WebGL, from the previous portfolio's liquid hero).
      deep → mid → light is the colour ramp, shine is the highlight. */

@@ -61,9 +61,19 @@
       // like nightfall or sunrise. See ::view-transition in global.css.
       if (document.startViewTransition) {
         root.dataset.themeDir = next === 'dark' ? 'night' : 'day';
+        // The rose sunset glow only exists in the new state, so it rides over the sweep
+        const band = document.createElement('div');
+        band.className = 'sunset-band';
+        band.setAttribute('aria-hidden', 'true');
         document
-          .startViewTransition(apply)
-          .finished.finally(() => delete root.dataset.themeDir);
+          .startViewTransition(() => {
+            apply();
+            document.body.append(band);
+          })
+          .finished.finally(() => {
+            band.remove();
+            delete root.dataset.themeDir;
+          });
         return;
       }
       // Otherwise cross-fade the colours for a moment, then let components keep their own
