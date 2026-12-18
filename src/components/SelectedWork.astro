@@ -28,7 +28,7 @@ const cases = (await getCollection('work')).sort((a, b) => a.data.order - b.data
                 <div class:list={['relative w-full overflow-hidden', i === 0 ? 'h-[clamp(180px,33vw,265px)]' : 'h-[148px]']}>
                   {d.coverStack && !d.cardCover ? (
                     <div class="absolute inset-0 transition-transform duration-400 ease-out group-hover:scale-[1.03]">
-                      <IsoStack images={d.coverStack} layout="card" eager={i < 2} />
+                      <IsoStack images={d.coverStack} layout="card" slug={c.id} eager={i < 2} />
                     </div>
                   ) : (
                   <Image

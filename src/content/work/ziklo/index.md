@@ -4,8 +4,8 @@ client: Ziklo
 order: 1
 # Portfolio 2.0 (from the Figma design)
 cover: ../../../assets/covers/ziklo.jpg
-# Ziklo's isometric screens and wordmark from Figma, drifting like the other cases
-coverStack: [./project-board.jpg, ./model-view.jpg, ./score-breakdown.jpg, ./ziklo-wordmark.webp]
+# Ziklo's isometric screens from Figma, drifting like the other cases, over the Ziklo logo
+coverStack: [./project-board.jpg, ./model-view.jpg, ./score-breakdown.jpg]
 coverShot: ./project-board.jpg
 coverShotAlt: Ziklo RVE screens laid out at an angle - the project board, a car model with its versions, a score breakdown with a 52% residual value suggestion - and the Ziklo wordmark.
 cardText: A valuation workflow and scorecard rebuilt around how car-finance analysts actually work.

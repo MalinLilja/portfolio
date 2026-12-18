@@ -1,0 +1,28 @@
+---
+// The company's logo, big and tonal, as the background of a case cover or home card, with the
+// film grain over it (Dec 18 2026). Logos are single-colour SVGs traced from
+// src/content/site/logos/, used as a mask so they take a token colour in both themes.
+interface Props {
+  slug: string;
+  layout: 'cover' | 'card';
+}
+
+const { slug, layout } = Astro.props;
+const logos = import.meta.glob<string>('../assets/logos/*.svg', { query: '?url', import: 'default', eager: true });
+const url = logos[`../assets/logos/${slug}.svg`];
+---
+
+<div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  {
+    url && (
+      <div
+        class:list={[
+          'absolute inset-[6%] bg-swirl-light opacity-80',
+          layout === 'card' && 'inset-x-[8%] inset-y-[14%]',
+        ]}
+        style={`mask:url("${url}") center / contain no-repeat;-webkit-mask:url("${url}") center / contain no-repeat`}
+      />
+    )
+  }
+  <div class="absolute inset-0"><div class="grain size-full"></div></div>
+</div>

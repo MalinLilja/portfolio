@@ -1,18 +1,21 @@
 ---
-// Up to 4 screenshots lying on a tilted (isometric) plane over the lilac grain, each drifting
+// Up to 4 screenshots lying on a tilted (isometric) plane over the company logo on lilac grain, each drifting
 // a little out of step (.iso-card in global.css). Used for the case cover (layout "cover") and
 // the home page card (layout "card", a wide, short strip), like Ziklo's pictures from Figma.
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
+import LogoBackdrop from './LogoBackdrop.astro';
 
 interface Props {
   images: ImageMetadata[];
   layout: 'cover' | 'card';
   label?: string;
+  /** Case slug: its company logo is the background */
+  slug: string;
   eager?: boolean;
 }
 
-const { images, layout, label, eager = true } = Astro.props;
+const { images, layout, label, slug, eager = true } = Astro.props;
 const n = images.length;
 const spots = {
   cover:
@@ -39,7 +42,8 @@ const spots = {
 }[layout];
 ---
 
-<div class="grain absolute inset-0 overflow-hidden bg-swirl-mid" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+<div class="absolute inset-0 isolate overflow-hidden bg-swirl-mid" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  <LogoBackdrop slug={slug} layout={layout} />
   {
     images.map((img, i) => (
       <div class:list={['iso-card absolute', spots[i]]} style={`--delay:${i * -4}s`}>
