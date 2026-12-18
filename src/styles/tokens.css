@@ -120,7 +120,7 @@
   --duration-swap: 180ms; /* overlay content swapping to the next case */
   --duration-filter-in: 260ms; /* cards returning when a filter changes */
   --duration-filter-out: 140ms; /* cards leaving */
-  --duration-theme: 600ms; /* colours cross-fading on a theme switch */
+  --duration-theme: 700ms; /* colours cross-fading on a theme switch */
   --duration-sheet-in: 420ms; /* the overlay sheet rising */
   --duration-sheet-out: 200ms; /* and dropping away */
 }

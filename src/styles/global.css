@@ -88,6 +88,13 @@
 
 /* Theme switch: colours cross-fade instead of snapping (set briefly by the toggle). The
    toggle itself is left out so its sun/moon keep their own turn. */
+/* Theme switch: the old and new page cross-fade as whole pictures (ThemeToggle) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-theme);
+  animation-timing-function: var(--ease-in-out);
+}
+
 html.theme-fade,
 html.theme-fade *:not(.theme-toggle, .theme-toggle *) {
   transition:

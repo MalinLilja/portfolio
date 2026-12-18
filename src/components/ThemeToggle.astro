@@ -40,23 +40,34 @@
   const root = document.documentElement;
   const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-toggle');
   let fadeTimer = 0;
-  const fadeMs = () => parseFloat(getComputedStyle(root).getPropertyValue('--duration-theme')) || 600;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const fadeMs = () => parseFloat(getComputedStyle(root).getPropertyValue('--duration-theme')) || 700;
   const sync = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(root.dataset.theme === 'dark')));
   sync();
 
   buttons.forEach((b) =>
     b.addEventListener('click', () => {
       const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      // Cross-fade the colours for a moment, then let components keep their own transitions.
-      // A quick second click restarts the window instead of cutting the fade short.
+      const apply = () => {
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('theme', next);
+        } catch {}
+        sync();
+        window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+      };
+      if (reduce.matches) return apply();
+      // Where the browser supports it, the whole page (swirl included) cross-fades as one picture,
+      // so nothing changes colour at its own pace. See ::view-transition in global.css.
+      if (document.startViewTransition) {
+        document.startViewTransition(apply);
+        return;
+      }
+      // Otherwise cross-fade the colours for a moment, then let components keep their own
+      // transitions. A quick second click restarts the window instead of cutting the fade short.
       clearTimeout(fadeTimer);
       root.classList.add('theme-fade');
-      root.dataset.theme = next;
-      try {
-        localStorage.setItem('theme', next);
-      } catch {}
-      sync();
-      window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+      apply();
       fadeTimer = window.setTimeout(() => root.classList.remove('theme-fade'), fadeMs() + 60);
     }),
   );
