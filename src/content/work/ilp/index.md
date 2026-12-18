@@ -6,7 +6,7 @@ client: ILP VFX
 order: 0
 # Portfolio 2.0 (from the Figma design)
 cover: ../../../assets/covers/ilp.jpg
-cardCover: ./ilp-banner.webp
+cardCover: ./ilp-card-cover.webp
 pageTitle: Resource planning platform for VFX production
 cardText: A modular planning platform for studio teams, starting with skill mapping and growing into crewing and bid comparison.
 cardTags: [Service blueprinting, IA, 0→1, shadcn-based design system, usability testing, adoption-first rollout]

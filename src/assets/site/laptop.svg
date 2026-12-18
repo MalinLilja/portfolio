@@ -1,0 +1,60 @@
+<svg viewBox="-73 0 810 394" fill="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<use xlink:href="#stroke0_laptop" fill="url(#paint0_linear_laptop)"/>
+<use xlink:href="#stroke0_laptop" fill="url(#paint1_linear_laptop)"/>
+<mask id="stroke1_laptop" maskUnits="userSpaceOnUse" x="22.7421" y="-0.582703" width="618" height="376" fill="black">
+<rect fill="white" x="22.7421" y="-0.582703" width="618" height="376"/>
+<use xlink:href="#stroke0_laptop"/>
+</mask>
+<path d="M41.7494 373.651H622.252C631.645 373.651 639.259 366.037 639.259 356.644V18.4245C639.259 9.0317 631.645 1.4173 622.252 1.4173L41.7494 1.4173C32.3565 1.4173 24.7421 9.03168 24.7421 18.4245V356.644C24.7421 366.037 32.3565 373.651 41.7494 373.651Z" stroke-width="2.83454" stroke="#333333" mask="url(#stroke1_laptop)"/>
+<use xlink:href="#stroke2_laptop" fill="black"/>
+<mask id="stroke3_laptop" maskUnits="userSpaceOnUse" x="34.7347" y="8.54645" width="594" height="342" fill="black">
+<rect fill="white" x="34.7347" y="8.54645" width="594" height="342"/>
+<use xlink:href="#stroke2_laptop"/>
+</mask>
+<path d="M627.265 348.621V19.0501C627.265 14.3537 623.457 10.5464 618.761 10.5464L45.2383 10.5464C40.5419 10.5464 36.7347 14.3537 36.7347 19.0501L36.7347 348.621L627.265 348.621Z" stroke-width="2.83454" stroke="#444444" mask="url(#stroke3_laptop)"/>
+<use xlink:href="#stroke4_laptop" fill="url(#paint2_linear_laptop)"/>
+<use xlink:href="#stroke4_laptop" fill="url(#paint3_linear_laptop)" fill-opacity="0.3"/>
+<use xlink:href="#stroke5_laptop" fill="#C4C4C4"/>
+<use xlink:href="#stroke5_laptop" fill="url(#paint4_linear_laptop)"/>
+<use xlink:href="#stroke5_laptop" fill="url(#paint5_linear_laptop)"/>
+<defs>
+<linearGradient id="paint0_linear_laptop" x1="24.7421" y1="1.4173" x2="584.878" y2="442.682" gradientUnits="userSpaceOnUse">
+<stop stop-color="#333333"/>
+<stop offset="0.53125" stop-color="#596368"/>
+<stop offset="1" stop-color="#333333"/>
+</linearGradient>
+<linearGradient id="paint1_linear_laptop" x1="332.001" y1="1.4173" x2="332.001" y2="384.007" gradientUnits="userSpaceOnUse">
+<stop offset="0.6875" stop-opacity="0.4"/>
+<stop offset="0.883584" stop-color="#333333" stop-opacity="0.643"/>
+<stop offset="1" stop-opacity="0.94"/>
+</linearGradient>
+<linearGradient id="paint2_linear_laptop" x1="736.343" y1="368.638" x2="-72.3433" y2="368.638" gradientUnits="userSpaceOnUse">
+<stop stop-color="#212121"/>
+<stop offset="0.5" stop-color="#555555"/>
+<stop offset="1" stop-color="#212121"/>
+</linearGradient>
+<linearGradient id="paint3_linear_laptop" x1="332" y1="368.638" x2="332" y2="393.417" gradientUnits="userSpaceOnUse">
+<stop stop-color="#666666"/>
+<stop offset="0.5" stop-color="#666666"/>
+<stop offset="0.541667" stop-opacity="0.5"/>
+<stop offset="1"/>
+</linearGradient>
+<linearGradient id="paint4_linear_laptop" x1="332" y1="369.99" x2="332" y2="381.728" gradientUnits="userSpaceOnUse">
+<stop stop-color="#999999"/>
+<stop offset="0.151042" stop-color="#777777"/>
+<stop offset="0.609375" stop-color="#444444"/>
+<stop offset="0.822917" stop-color="#333333"/>
+<stop offset="1" stop-color="#222222"/>
+</linearGradient>
+<linearGradient id="paint5_linear_laptop" x1="271.005" y1="369.99" x2="392.994" y2="369.99" gradientUnits="userSpaceOnUse">
+<stop stop-color="#333333"/>
+<stop offset="0.130208" stop-color="#333333" stop-opacity="0.42"/>
+<stop offset="0.932292" stop-color="#333333" stop-opacity="0.118947"/>
+<stop offset="1" stop-color="#333333" stop-opacity="0.83"/>
+</linearGradient>
+<path id="stroke0_laptop" d="M24.7421 18.4245C24.7421 9.03168 32.3565 1.4173 41.7494 1.4173L622.252 1.4173C631.645 1.4173 639.259 9.0317 639.259 18.4245V356.644C639.259 366.037 631.645 373.651 622.252 373.651H41.7494C32.3565 373.651 24.7421 366.037 24.7421 356.644V18.4245Z"/>
+<path id="stroke2_laptop" d="M36.7347 19.0501C36.7347 14.3537 40.5419 10.5464 45.2383 10.5464L618.761 10.5464C623.457 10.5464 627.265 14.3537 627.265 19.0501V348.621L36.7347 348.621L36.7347 19.0501Z"/>
+<path id="stroke4_laptop" d="M-72.3433 368.638L736.343 368.638V379.168C736.343 383.023 733.753 386.396 730.013 387.328C726.11 388.299 721.121 389.489 717.211 390.243C708.764 391.873 675.138 393.402 675.138 393.402L-5.9967 393.402C-5.9967 393.402 -36.1354 393.827 -54.8431 390.224C-58.2614 389.565 -62.5745 388.526 -66.0635 387.644C-69.7801 386.704 -72.3433 383.342 -72.3433 379.508V368.638Z"/>
+<path id="stroke5_laptop" d="M271.005 369.99H392.994V369.99C392.994 376.473 387.739 381.728 381.257 381.728H282.743C276.26 381.728 271.005 376.473 271.005 369.99V369.99Z"/>
+</defs>
+</svg>

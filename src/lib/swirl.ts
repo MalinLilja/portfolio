@@ -182,7 +182,7 @@ function startLiquid(section: HTMLElement, canvas: HTMLCanvasElement, S: Setting
   const TOKENS = ['--color-swirl-deep', '--color-swirl-mid', '--color-swirl-light', '--color-swirl-shine'];
   let C: number[][] | null = null;
   function readColors() {
-    const css = getComputedStyle(document.documentElement);
+    const css = getComputedStyle(section); // tokens, or a section's own override
     const values = TOKENS.map((name) => css.getPropertyValue(name).trim());
     if (values.some((v) => !v)) return null;
     return values.map((value) => {
@@ -330,7 +330,19 @@ function startLiquid(section: HTMLElement, canvas: HTMLCanvasElement, S: Setting
     if (should && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
     if (!should) running = false;
   };
-  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; wake(); }).observe(section);
+  const io = new IntersectionObserver(([entry]) => {
+    // Overlay content gets swapped out: free the WebGL context once the section is gone
+    if (!section.isConnected) {
+      io.disconnect();
+      onScreen = false;
+      wake();
+      gl!.getExtension('WEBGL_lose_context')?.loseContext();
+      return;
+    }
+    onScreen = entry.isIntersecting;
+    wake();
+  });
+  io.observe(section);
   document.addEventListener('visibilitychange', wake);
   // The theme toggle swaps the swirl tokens: read the colours again
   window.addEventListener('themechange', () => (C = null));
@@ -413,12 +425,18 @@ function startLiquid(section: HTMLElement, canvas: HTMLCanvasElement, S: Setting
   wake();
 }
 
-document.querySelectorAll<HTMLElement>('.grain-swirl').forEach((section) => {
-  const canvas = section.querySelector<HTMLCanvasElement>('canvas');
-  if (!canvas) return;
-  try {
-    startLiquid(section, canvas, SETTINGS);
-  } catch {
-    canvas.remove(); // shader failed: keep the CSS gradient
-  }
-});
+function init(root: ParentNode = document) {
+  root.querySelectorAll<HTMLElement>('.grain-swirl:not([data-swirl])').forEach((section) => {
+    const canvas = section.querySelector<HTMLCanvasElement>('canvas');
+    if (!canvas) return;
+    section.dataset.swirl = '';
+    try {
+      startLiquid(section, canvas, SETTINGS);
+    } catch {
+      canvas.remove(); // shader failed: keep the CSS gradient
+    }
+  });
+}
+init();
+// Case covers arrive with the overlay content
+document.addEventListener('content:loaded', (e) => init((e as CustomEvent<ParentNode>).detail ?? document));
