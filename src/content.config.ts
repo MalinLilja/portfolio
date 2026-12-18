@@ -39,8 +39,8 @@ const work = defineCollection({
       // cover art + screenshot (Ziklo: Figma's isometric stage, Dec 18 2026). Alt: coverShotAlt.
       coverArt: image().optional(),
       // Screenshots laid out on a tilted (isometric) plane over the lilac grain, drifting slowly,
-      // (Ziklo, SmartOpt, Qmatic, Länsförsäkringar, Dec 18 2026). Up to 4. Alt: coverShotAlt.
-      coverStack: z.array(image()).max(4).optional(),
+      // like Ziklo's cover (SmartOpt, Qmatic, Länsförsäkringar, Dec 18 2026). Up to 3. Alt: coverShotAlt.
+      coverStack: z.array(image()).max(3).optional(),
       // A small badge on the home page card's picture (ILP: "recommended case study")
       cardBadge: z.string().optional(),
       // The screenshot laid over the cover art at the top of the case
