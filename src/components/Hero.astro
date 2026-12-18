@@ -107,6 +107,13 @@ import refinement from '../assets/site/refinement.svg?raw';
     scale: 0;
   }
 
+  /* "sketch" also boils while it draws itself in on load */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .squiggle {
+      animation: squiggle 360ms steps(1) 350ms 4;
+    }
+  }
+
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .sketch-word:hover .squiggle {
       animation: squiggle 360ms steps(1) infinite;
